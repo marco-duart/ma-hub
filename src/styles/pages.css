@@ -154,7 +154,7 @@
 .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 920px; margin-inline: auto; }
 .plan { display: grid; gap: 20px; align-content: start; padding: clamp(26px, 3.4vw, 40px); border-radius: var(--r-xl); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
 .plan--pro { border-color: rgba(var(--accent-rgb), 0.55); background: radial-gradient(ellipse 100% 70% at 100% 0%, rgba(var(--accent-rgb), 0.2), transparent 70%), var(--surface); box-shadow: 0 30px 80px -40px rgba(var(--accent-rgb), 0.6); }
-.plan h3 { font-size: 28px; display: flex; align-items: center; gap: 12px; }
+.plan h3 { font-size: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .plan .chip { font-size: 12.5px; }
 .plan__num { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .plan__num div { padding: 12px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); text-align: center; }
@@ -214,3 +214,41 @@ a.mshot { display: block; text-decoration: none; }
 .city { display: flex; align-items: center; gap: 12px; padding: 22px 20px; border-radius: var(--r-lg); border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); font-family: var(--font-display); font-weight: 600; font-size: 19px; }
 .city svg { color: var(--accent); flex: none; }
 @media (max-width: 480px) { .cities { grid-template-columns: 1fr; } }
+
+/* ---------- plano gratuito x Suporte Axis ---------- */
+.plan__lead { color: var(--muted); font-size: 16px; }
+.plan__price { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15.5px; color: var(--text); }
+.plan__price svg { color: var(--accent); flex: none; }
+.plan .btn-row { margin-top: 4px; }
+.plans__note { max-width: 920px; margin: 22px auto 0; text-align: center; color: var(--dim); font-size: 14px; }
+.plans__note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- tudo conectado ---------- */
+.linked { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.linked__art { width: 100%; max-width: 460px; margin-inline: auto; color: var(--accent); }
+.linked__art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.linked__line { stroke: currentColor; stroke-width: 2; stroke-dasharray: 5 7; opacity: 0.55; animation: linked-flow 1.6s linear infinite; }
+@keyframes linked-flow { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { .linked__line { animation: none; } }
+.linked__list { display: grid; gap: 16px; }
+.linked__ex { padding: 20px 22px; border-radius: var(--r-lg); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+.linked__ex h3 { font-size: 19px; margin-bottom: 6px; }
+.linked__ex p { color: var(--muted); font-size: 15.5px; }
+@media (max-width: 900px) { .linked { grid-template-columns: 1fr; } }
+
+/* ---------- textos legais (provisórios) ---------- */
+.draft-notice { max-width: 760px; margin-bottom: 28px; padding: 16px 20px; border-radius: var(--r-lg); border: 1px solid rgba(255, 196, 23, 0.55); background: rgba(255, 196, 23, 0.1); color: var(--text); font-size: 15.5px; }
+.draft-notice strong { color: #ffc417; }
+.prose mark.marker { background: rgba(255, 196, 23, 0.18); color: #ffd966; border-radius: 6px; padding: 1px 6px; font-weight: 600; }
+.prose h3 { font-size: 20px; color: var(--text); margin-top: 8px; }
+.prose strong { color: var(--text); }
+.prose ul { display: grid; gap: 8px; padding-left: 22px; list-style: disc; }
+.prose ol { display: grid; gap: 12px; padding-left: 24px; }
+.prose code { font-size: 0.92em; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.07); color: var(--text); }
+.prose__table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.prose table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14.5px; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.prose th { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+.prose tr:last-child td { border-bottom: 0; }
+.prose .ticks { padding-left: 0; list-style: none; }
+.prose__nav { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 8px; }

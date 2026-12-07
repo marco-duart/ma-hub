@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, BriefcaseBusiness, HeartHandshake, LifeBuoy, 
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
 import { Phone, Marquee } from "@/components/Media";
-import { Faq, InstagramIcon, SectionHead, WhatsAppIcon } from "@/components/Parts";
+import { AccountLink, Faq, InstagramIcon, PlanCompare, SectionHead, WhatsAppIcon } from "@/components/Parts";
 import { APPS, SITE, SYSTEMS, mailto, systemByKey, whatsappUrl } from "@/site";
 
 const PRODUCT_COPY: Record<string, { ticks: string[]; shots: [string, string] }> = {
@@ -24,6 +24,14 @@ const PRODUCT_COPY: Record<string, { ticks: string[]; shots: [string, string] }>
     shots: ["/img/rasttro/m-carteirinha.webp", "/img/rasttro/m-comboio.webp"],
   },
 };
+
+/** Ícones ao redor do desenho "Tudo conectado" (cantos de um quadro 460 x 340). */
+const LINKED = [
+  { src: "/img/icons/mostra-ai.webp", x: 18, y: 8 },
+  { src: "/img/icons/dita.webp", x: 366, y: 8 },
+  { src: "/img/icons/profyla.webp", x: 18, y: 256 },
+  { src: "/img/icons/rasttro.webp", x: 366, y: 256 },
+] as const;
 
 const STRIP = [
   { to: "/mostra-ai", theme: "mostra", verb: "Mostre", src: "/img/mostra-ai/m-qr.webp", alt: "MostraAi: QR Code da loja e link para compartilhar", label: "QR Code da loja" },
@@ -52,8 +60,12 @@ const PAINS = [
 const CITIES = ["Goiânia", "Aparecida de Goiânia", "Senador Canedo", "Trindade"];
 
 const FAQ = [
+  { q: "Preciso pagar para começar?", a: "Não. Você cria a sua conta grátis, cadastra o seu negócio e já usa o Dita, o MostraAi e o Profyla, cada um com os seus limites. Só paga se quiser crescer com o Suporte Axis." },
+  { q: "O que é o Suporte Axis?", a: "É o acompanhamento da M.A. Axis. Ele libera as funções avançadas em todos os apps de uma vez, aumenta os limites e inclui a ajuda para implantar e conectar o seu negócio, com atendimento prioritário. O valor depende do seu negócio: é só consultar." },
+  { q: "Uma conta serve para todos os apps?", a: "Serve. Você entra no Dita, no MostraAi, no Profyla e no Rasttro com o mesmo e-mail e a mesma senha, e o que você cadastra uma vez (a sua empresa, a sua equipe, os seus produtos) aparece nos apps que usar." },
+  { q: "Uso a minha própria IA no Dita?", a: "No gratuito, sim: o atendente do Dita usa uma IA que você mesmo conecta. No Suporte Axis, ele passa a usar a IA da M.A. Axis, que resolve mais conversas sozinha." },
   { q: "Preciso entender de tecnologia para contratar?", a: "Não. Você me conta o que quer melhorar no negócio, e eu cuido da parte técnica: escolha da solução, configuração, cadastro e treinamento." },
-  { q: "Quanto custa?", a: "Depende do que o seu negócio precisa. As soluções prontas têm planos mensais acessíveis, e o MostraAi tem plano gratuito para começar. Personalizações recebem um orçamento antes, sem compromisso." },
+  { q: "Quanto custa?", a: "Começar é grátis, com limites. O Suporte Axis, para crescer, tem valor combinado de acordo com o seu negócio. Personalizações e soluções sob medida recebem um orçamento antes, sem compromisso." },
   { q: "O que está incluído no acompanhamento?", a: "Na contratação combinamos o que entra: configuração inicial, cadastro dos produtos, treinamento e suporte pelo WhatsApp. Ajustes maiores e desenvolvimento sob medida são orçados à parte, sem surpresa." },
   { q: "Vocês atendem a minha cidade?", a: "Atendo presencialmente em Goiânia, Aparecida de Goiânia, Senador Canedo e Trindade. Os sistemas funcionam pela internet, no celular e no computador." },
   { q: "Meu comércio é pequeno. Vale a pena?", a: "Vale. As soluções foram feitas para o pequeno negócio: começam simples, com o que você mais precisa, e crescem junto com você." },
@@ -72,7 +84,7 @@ export function Home() {
       <Seo route="/" />
 
       {/* ---------- herói ---------- */}
-      <section className="hero">
+      <section className="hero" id="inicio">
         <div className="container hero__grid">
           <div>
             <span className="eyebrow">Goiânia, Aparecida, Senador Canedo e Trindade</span>
@@ -83,15 +95,15 @@ export function Home() {
               <span className="w1">Mostre.</span> <span className="w2">Atenda.</span> <span className="w3">Contrate.</span> <span className="w4">Organize.</span>
             </p>
             <p className="hero__sub">
-              A Maaxis ajuda pequenos comércios a organizar pedidos, clientes, vendas e atendimento com sistemas e automações do tamanho do negócio. Da escolha da ferramenta à implantação e ao suporte, você tem apoio de perto, sem precisar entender de tecnologia.
+              A Maaxis ajuda pequenos comércios a organizar pedidos, clientes, vendas e atendimento com sistemas do tamanho do negócio. Comece grátis com uma conta só e, quando quiser crescer, conte com o Suporte Axis: implantação e ajuda de perto, sem precisar entender de tecnologia.
             </p>
             <div className="btn-row">
-              <a className="btn btn--primary" href={whatsappUrl("Olá! Quero organizar o meu negócio com a Maaxis. Podemos conversar?")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Conversar pelo WhatsApp</a>
-              <a className="btn btn--ghost" href="#como-ajudamos">Como funciona <ArrowRight size={18} /></a>
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
+              <a className="btn btn--ghost" href={whatsappUrl("Olá! Quero organizar o meu negócio com a Maaxis. Podemos conversar?")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Conversar pelo WhatsApp</a>
             </div>
             <div className="chips hero__meta">
-              <span className="chip chip--accent">Sem precisar entender de tecnologia</span>
-              <a className="chip chip--accent" href="#sob-medida">Preço que cabe no bolso</a>
+              <a className="chip chip--accent" href="#gratis">Grátis para começar</a>
+              <a className="chip chip--accent" href="#conectado">Tudo conectado</a>
               <span className="chip">Implantação e suporte de perto</span>
             </div>
           </div>
@@ -158,6 +170,46 @@ export function Home() {
         </div>
       </section>
 
+      {/* ---------- grátis para começar, Suporte Axis para crescer ---------- */}
+      <section className="section section--alt" id="gratis">
+        <div className="container">
+          <SectionHead eyebrow="Como começar" title={<>Grátis para começar, <span className="grad-text">Suporte Axis para crescer</span></>} center>
+            Crie a sua conta e use os apps de graça, com limites. Quando o negócio pedir mais, o Suporte Axis libera tudo de uma vez e a M.A. Axis ajuda você a colocar para funcionar.
+          </SectionHead>
+          <PlanCompare />
+        </div>
+      </section>
+
+      {/* ---------- tudo conectado ---------- */}
+      <section className="section" id="conectado">
+        <div className="container">
+          <div className="linked">
+            <div>
+              <SectionHead eyebrow="Tudo conectado" title={<>Cadastre uma vez, <span className="grad-text">aparece em tudo</span></>}>
+                Uma conta só entra em todos os apps. O que você cadastra em um já está nos outros, sem digitar de novo.
+              </SectionHead>
+              <div className="linked__list">
+                <Reveal className="linked__ex"><h3>O produto aparece no atendente</h3><p>Cadastrou um prato ou um produto no cardápio do MostraAi? O atendente do Dita no WhatsApp já sabe o nome e o preço.</p></Reveal>
+                <Reveal className="linked__ex" delay={80}><h3>A empresa já está nos outros apps</h3><p>Os dados do seu negócio (nome, logo e WhatsApp) são cadastrados uma vez. Ao ligar outro app, ela já está lá.</p></Reveal>
+                <Reveal className="linked__ex" delay={160}><h3>Uma senha, uma equipe</h3><p>Convide uma pessoa uma vez, escolha o que ela pode fazer, e ela entra em todos os apps com a mesma conta.</p></Reveal>
+              </div>
+            </div>
+            <Reveal className="linked__art" delay={100}>
+              <svg viewBox="0 0 460 340" role="img" aria-label="Os apps Dita, MostraAi, Profyla e Rasttro ligados a uma conta Maaxis só">
+                <defs>
+                  {LINKED.map((a, i) => (<clipPath key={a.src} id={`lk-${i}`}><rect x={a.x} y={a.y} width="76" height="76" rx="18" /></clipPath>))}
+                </defs>
+                {LINKED.map((a) => (<line key={a.src} className="linked__line" x1="230" y1="160" x2={a.x + 38} y2={a.y + 38} />))}
+                {LINKED.map((a, i) => (<image key={a.src} href={a.src} x={a.x} y={a.y} width="76" height="76" clipPath={`url(#lk-${i})`} />))}
+                <circle cx="230" cy="160" r="58" fill="var(--surface)" stroke="currentColor" strokeWidth="2" />
+                <image href="/logo.png" x="200" y="130" width="60" height="60" />
+                <text x="230" y="250" textAnchor="middle" fill="var(--muted)" fontSize="16" fontWeight="600">Sua conta Maaxis</text>
+              </svg>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- para quem é ---------- */}
       <section className="section section--alt">
         <div className="container">
@@ -197,8 +249,8 @@ export function Home() {
       {/* ---------- como ajudamos: diagnóstico, escolha, implantação, acompanhamento ---------- */}
       <section className="section" id="como-ajudamos">
         <div className="container">
-          <SectionHead eyebrow="Como a Maaxis ajuda" title={<>Não é só um sistema. <span className="grad-text">É alguém do seu lado.</span></>}>
-            Sistema barato que ninguém consegue usar não resolve nada. Por isso a implantação e o acompanhamento fazem parte do que você contrata.
+          <SectionHead eyebrow="Suporte Axis" title={<>Não é só um sistema. <span className="grad-text">É alguém do seu lado.</span></>}>
+            Sistema barato que ninguém consegue usar não resolve nada. Por isso o Suporte Axis inclui a implantação e o acompanhamento: a ajuda de quem conhece o seu negócio.
           </SectionHead>
           <div className="steps">
             <Reveal className="step"><h3>Entendo o seu negócio</h3><p>Vou até o seu comércio ou conversamos pelo WhatsApp. Você conta a rotina, e eu vejo onde o tempo e o dinheiro escapam.</p></Reveal>
@@ -294,7 +346,7 @@ export function Home() {
       {/* ---------- apps ---------- */}
       <section className="section section--alt">
         <div className="container">
-          <SectionHead eyebrow="Apps" title="Todos no Google Play">Escolha o app do seu papel e instale. Seu login vale no app e no painel web do sistema.</SectionHead>
+          <SectionHead eyebrow="Apps" title="Todos no Google Play">Escolha o app do seu papel e instale. A sua conta Maaxis vale nos apps e nos painéis na web.</SectionHead>
           <div className="app-list">
             {APPS.map((a) => (
               <a key={a.id} className="app-row" data-theme={systemByKey(a.system).theme} href={a.play} target="_blank" rel="noopener noreferrer">
@@ -340,15 +392,16 @@ export function Home() {
       </section>
 
       {/* ---------- contato ---------- */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section" id="comece" style={{ paddingTop: 0 }}>
         <div className="container">
           <Reveal className="cta-band">
             <div>
-              <h2>Vamos conversar sobre o seu negócio?</h2>
-              <p>Conte o que você faz e a gente mostra qual sistema ajuda mais. Contratação, dúvidas e demonstração: é só chamar.</p>
+              <h2>Vamos começar o seu negócio por aqui?</h2>
+              <p>Crie a conta grátis e comece sozinho, ou conte o que você faz e a gente mostra qual sistema ajuda mais. Dúvidas, Suporte Axis e demonstração: é só chamar.</p>
             </div>
             <div className="cta-band__actions">
-              <a className="btn btn--primary" href={whatsappUrl("Olá! Quero falar com o atendimento da M.A. Axis.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp {SITE.whatsapp.label}</a>
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
+              <a className="btn btn--ghost" href={whatsappUrl("Olá! Quero falar com o atendimento da M.A. Axis.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp {SITE.whatsapp.label}</a>
               <a className="btn btn--ghost" href={mailto("Quero conhecer os sistemas da M.A. Axis")}><Mail size={18} /> {SITE.email}</a>
               <a className="btn btn--ghost" href={SITE.instagram.url} target="_blank" rel="noopener noreferrer"><InstagramIcon /> {SITE.instagram.handle}</a>
               <Link className="btn btn--ghost" to="/apps">Ver os apps no Google Play</Link>
