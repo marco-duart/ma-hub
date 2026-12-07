@@ -2,9 +2,9 @@ import { ArrowRight, CalendarCheck, ChefHat, MapPin, QrCode, ShieldCheck, Smartp
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
 import { Browser, Phone, PhoneStrip } from "@/components/Media";
-import { Faq, InstagramIcon, SectionHead, StoreButton, Tabs } from "@/components/Parts";
+import { AccountLink, Faq, InstagramIcon, PlanCompare, SectionHead, StoreButton, Tabs, WhatsAppIcon } from "@/components/Parts";
 import type { Shot } from "@/components/Lightbox";
-import { SITE, mailto, systemByKey } from "@/site";
+import { SITE, systemByKey, whatsappUrl } from "@/site";
 
 const SYS = systemByKey("mostra-ai");
 const m = (n: string) => `/img/mostra-ai/m-${n}.webp`;
@@ -27,7 +27,7 @@ const LOJISTA: Shot[] = [
   { src: m("servicos"), alt: "MostraAi: lista de serviços com preço", title: "Serviços", caption: "Cada serviço com duração e preço." },
   { src: m("agenda"), alt: "MostraAi: agenda com pedidos de horário pendentes", title: "Agenda", caption: "Confirme ou rejeite cada pedido." },
   { src: m("disponibilidade"), alt: "MostraAi: horários de agendamento por dia da semana", title: "Horários", caption: "Defina quando aceita agendamento." },
-  { src: m("assinatura"), alt: "MostraAi: plano atual e o que o Premium inclui", title: "Assinatura", caption: "Free e Premium lado a lado." },
+  { src: m("assinatura"), alt: "MostraAi: plano atual da loja", title: "Assinatura", caption: "O plano da sua loja." },
 ];
 
 const CLIENTE: Shot[] = [
@@ -63,7 +63,7 @@ export function MostraAi() {
       <Seo route="/mostra-ai" />
 
       {/* ---------- herói ---------- */}
-      <section className="hero hero--product">
+      <section className="hero hero--product" id="inicio">
         <div className="container hero__grid">
           <div>
             <div className="hero__badge"><img src={SYS.icon} alt="" width={44} height={44} /> MostraAi <span>Mostre</span></div>
@@ -72,8 +72,9 @@ export function MostraAi() {
               Cardápio, catálogo ou agenda de serviços no celular do cliente, com mesas, chamada de garçom e comanda digital. Cadastre seus produtos, gere um QR Code e comece a receber pedidos direto no WhatsApp.
             </p>
             <div className="btn-row">
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
+              <a className="btn btn--ghost" href={SYS.openUrl} target="_blank" rel="noopener noreferrer">Abrir no navegador</a>
               <StoreButton app="mostra-ai" label="o MostraAi" />
-              <a className="btn btn--ghost" href={SYS.web.url} target="_blank" rel="noopener noreferrer">Abrir o MostraAi <ArrowRight size={18} /></a>
             </div>
             <div className="chips hero__meta">
               <span className="chip chip--accent">Comece de graça</span><span className="chip">Sem taxas</span><span className="chip">3 apps</span><span className="chip">Descubra. Conecte-se. Aproveite.</span>
@@ -224,7 +225,7 @@ export function MostraAi() {
                 <li><strong>Atendido:</strong> o garçom marca e o chamado sai da fila.</li>
                 <li><strong>Comanda digital:</strong> quem lança é o garçom; você acompanha o consumo de cada mesa.</li>
                 <li><strong>Taxa de serviço por garçom:</strong> definida por você, aplicada no total da conta.</li>
-                <li>Recurso do plano <strong>Premium</strong>.</li>
+                <li>No gratuito, 2 mesas para conhecer; mesas sem limite e comanda digital vêm com o <strong>Suporte Axis</strong>.</li>
               </ul>
             </div>
             <div className="frow__media">
@@ -253,37 +254,10 @@ export function MostraAi() {
       {/* ---------- planos ---------- */}
       <section className="section section--alt" id="planos">
         <div className="container">
-          <SectionHead eyebrow="Planos" title="Comece de graça. Cresça com o Premium." center>
-            O plano Free já tem cardápio, aparência e agenda de serviços. O Premium libera mesas, garçom e comanda, e aumenta os limites. O Premium é contratado no app do lojista.
+          <SectionHead eyebrow="Planos" title="Comece grátis. Cresça com o Suporte Axis." center>
+            Com a sua conta Maaxis, o MostraAi já tem cardápio, aparência e agenda de serviços de graça. O Suporte Axis libera mesas sem limite, comanda digital e limites maiores, e a M.A. Axis ajuda a colocar a loja no ar.
           </SectionHead>
-          <div className="plans">
-            <Reveal className="plan">
-              <h3>Free</h3>
-              <div className="plan__num">
-                <div><b>30</b><span>produtos</span></div>
-                <div><b>15</b><span>categorias</span></div>
-                <div><b>10</b><span>locais</span></div>
-              </div>
-              <ul className="ticks">
-                <li>Catálogo, aparência e agenda de serviços</li>
-                <li>QR Code e link da loja</li>
-                <li>Cadastre mesas e equipe para conhecer o recurso</li>
-              </ul>
-            </Reveal>
-            <Reveal className="plan plan--pro" delay={100}>
-              <h3>Premium <span className="chip chip--accent">Mesas e garçom</span></h3>
-              <div className="plan__num">
-                <div><b>500</b><span>produtos</span></div>
-                <div><b>100</b><span>categorias</span></div>
-                <div><b>20</b><span>locais</span></div>
-              </div>
-              <ul className="ticks">
-                <li><strong>Chama Garçom:</strong> o cliente chama pelo celular</li>
-                <li><strong>Comanda Digital</strong> com taxa de serviço por garçom</li>
-                <li>Tudo do plano Free</li>
-              </ul>
-            </Reveal>
-          </div>
+          <PlanCompare system="mostra-ai" />
         </div>
       </section>
 
@@ -300,7 +274,7 @@ export function MostraAi() {
                 <li>Mesas e chamados em tempo real.</li>
                 <li>Agenda de serviços com a semana à vista.</li>
               </ul>
-              <div className="btn-row"><a className="btn btn--ghost" href={`${SYS.web.url}/producer`} target="_blank" rel="noopener noreferrer">Abrir o painel <ArrowRight size={18} /></a></div>
+              <div className="btn-row"><a className="btn btn--ghost" href={SYS.openUrl} target="_blank" rel="noopener noreferrer">Abrir no navegador <ArrowRight size={18} /></a></div>
             </div>
             <div className="frow__media frow__media--wide">
               <Browser src={w("mesas")} url="mostraai.app.br/producer" alt="Painel web do MostraAi: mesas e chamados" title="Mesas e chamados" caption="No computador, ao lado do caixa." />
@@ -332,7 +306,8 @@ export function MostraAi() {
           <SectionHead eyebrow="Perguntas frequentes" title="O que mais perguntam sobre o MostraAi" center />
           <Faq items={[
             { q: "O cliente precisa baixar um app?", a: "Não. O QR Code da loja abre o cardápio direto no navegador do celular. O app MostraAi Cliente é opcional e traz o mapa de lojas, os favoritos e os agendamentos." },
-            { q: "Quanto custa?", a: "Dá para começar de graça, com o plano Free: sem taxas e sem complicação. O plano Premium libera mesas, chamada de garçom e comanda digital, e aumenta os limites de produtos, categorias e locais." },
+            { q: "Quanto custa?", a: "Dá para começar de graça, com a sua conta Maaxis: sem taxas e sem complicação. O Suporte Axis libera mesas sem limite, comanda digital e limites maiores de produtos, categorias e locais, e inclui a ajuda da M.A. Axis. O valor depende do seu negócio: é só consultar." },
+            { q: "Preciso criar uma conta nova?", a: "Você cria uma conta Maaxis grátis, que serve para o MostraAi e para os outros apps. Se já tem conta, é só entrar. O que você cadastra aqui, como a sua loja, já aparece nos outros apps." },
             { q: "Como o pedido chega até mim?", a: "O cliente monta o pedido no cardápio e envia direto para o WhatsApp da loja." },
             { q: "Posso ter vários endereços ou vender em feiras?", a: "Pode. Cadastre cada local (loja fixa, feira de sábado, ponto de entrega) e deixe ativo o que vale hoje." },
             { q: "Serve para salão, estúdio ou prestador de serviço?", a: "Serve. Cadastre os serviços com duração e preço, defina seus horários e receba pedidos de agendamento para confirmar ou rejeitar." },
@@ -342,12 +317,12 @@ export function MostraAi() {
       </section>
 
       {/* ---------- CTA ---------- */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section" id="comece" style={{ paddingTop: 0 }}>
         <div className="container">
           <Reveal className="cta-band">
             <div>
               <h2>Descubra. Conecte-se. Aproveite.</h2>
-              <p>Crie a sua loja agora no app, ou fale com a gente para tirar dúvidas e conhecer o Premium.</p>
+              <p>Crie a sua conta grátis e monte a sua loja, ou fale com a gente para tirar dúvidas e conhecer o Suporte Axis.</p>
               <p style={{ marginTop: 12, fontSize: 15 }}>
                 <ShieldCheck size={16} style={{ display: "inline", verticalAlign: "-3px", marginRight: 6 }} />
                 <a href={SYS.privacy} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>Política de privacidade</a> ·{" "}
@@ -355,8 +330,9 @@ export function MostraAi() {
               </p>
             </div>
             <div className="cta-band__actions">
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
               <StoreButton app="mostra-ai" label="o MostraAi" />
-              <a className="btn btn--ghost" href={mailto("Dúvidas sobre o MostraAi")}>Falar com a gente</a>
+              <a className="btn btn--ghost" href={whatsappUrl("Olá! Tenho dúvidas sobre o MostraAi.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Falar com a gente</a>
               <a className="btn btn--ghost" href={SITE.instagram.url} target="_blank" rel="noopener noreferrer"><InstagramIcon /> {SITE.instagram.handle}</a>
             </div>
           </Reveal>

@@ -2,9 +2,9 @@ import { ArrowRight, Banknote, CalendarDays, Contact, IdCard, Megaphone, Moon, R
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
 import { Browser, Phone, PhoneStrip } from "@/components/Media";
-import { Faq, InstagramIcon, SectionHead, StoreButton, Tabs } from "@/components/Parts";
+import { AccountLink, Faq, InstagramIcon, SectionHead, StoreButton, Tabs, WhatsAppIcon } from "@/components/Parts";
 import type { Shot } from "@/components/Lightbox";
-import { SITE, mailto, systemByKey } from "@/site";
+import { SITE, systemByKey, whatsappUrl } from "@/site";
 
 const SYS = systemByKey("rasttro");
 const m = (n: string) => `/img/rasttro/m-${n}.webp`;
@@ -53,7 +53,7 @@ export function Rasttro() {
       <Seo route="/rasttro" />
 
       {/* ---------- herói ---------- */}
-      <section className="hero hero--product">
+      <section className="hero hero--product" id="inicio">
         <div className="container hero__grid">
           <div>
             <div className="hero__badge"><img src={SYS.icon} alt="" width={44} height={44} /> Rasttro <span>Organize</span></div>
@@ -62,11 +62,12 @@ export function Rasttro() {
               Membros, mensalidades, reuniões, eventos, comboios e carteirinha digital, tudo num lugar só, separado do falatório do grupo de WhatsApp. Painel para a diretoria, app para cada integrante.
             </p>
             <div className="btn-row">
-              <a className="btn btn--primary" href={SYS.web.url} target="_blank" rel="noopener noreferrer">Abrir o painel <ArrowRight size={18} /></a>
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
+              <a className="btn btn--ghost" href={SYS.openUrl} target="_blank" rel="noopener noreferrer">Abrir no navegador</a>
               <StoreButton app="rasttro" />
             </div>
             <div className="chips hero__meta">
-              <span className="chip chip--accent">Juntos na estrada. Sempre.</span><span className="chip">Membros ilimitados</span><span className="chip">Escuro ou claro</span>
+              <span className="chip chip--accent">Juntos na estrada. Sempre.</span><span className="chip">Entre com a sua conta Maaxis</span><span className="chip">Membros ilimitados</span><span className="chip">Escuro ou claro</span>
             </div>
           </div>
           <div className="duo">
@@ -319,7 +320,9 @@ export function Rasttro() {
         <div className="container">
           <SectionHead eyebrow="Perguntas frequentes" title="O que mais perguntam sobre o Rasttro" center />
           <Faq items={[
-            { q: "Como entro no app?", a: "Pelo convite que a diretoria mandou: o link abre uma página com o nome do clube e a regional, e você cria a conta. Se já tem conta, entre com o e-mail e a senha." },
+            { q: "Como entro no app?", a: "Entre com a sua conta Maaxis: o mesmo e-mail e a mesma senha dos outros apps. Se ainda não tem, crie uma grátis. Pelo convite que a diretoria mandou, o link abre uma página com o nome do clube e a regional." },
+            { q: "Preciso de uma conta Maaxis?", a: "Sim, e ela é grátis. É o mesmo login de todos os apps da M.A. Axis, então quem já usa o Dita, o MostraAi ou o Profyla entra no Rasttro com a conta que já tem." },
+            { q: "O Rasttro faz parte do Suporte Axis?", a: "Não. O Rasttro continua independente, com a assinatura do próprio clube. O Suporte Axis é para os negócios que usam o Dita, o MostraAi e o Profyla." },
             { q: "Quem cria o clube?", a: "A diretoria, pelo painel no computador. Quem cria vira o Presidente e depois convida os demais membros." },
             { q: "O app cobra a mensalidade?", a: "Não. O app mostra o que está pendente e a chave PIX do clube. O pagamento é feito fora do app e a diretoria registra na tesouraria." },
             { q: "Os meus dados ficam à vista de todo mundo?", a: "Não. Dados privados só aparecem para você e para quem tem, no clube, a permissão “Ver dados pessoais”. A ficha de emergência segue a mesma regra." },
@@ -330,15 +333,16 @@ export function Rasttro() {
       </section>
 
       {/* ---------- CTA ---------- */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section" id="comece" style={{ paddingTop: 0 }}>
         <div className="container">
           <Reveal className="cta-band">
             <div>
               <h2>Juntos na estrada. Sempre.</h2>
-              <p>Quer organizar o seu motoclube no Rasttro? Chame a gente para conhecer o painel e começar o período de teste.</p>
+              <p>Quer organizar o seu motoclube no Rasttro? Crie a sua conta Maaxis grátis e cadastre o clube para começar o período de teste, ou chame a gente para conhecer o painel.</p>
             </div>
             <div className="cta-band__actions">
-              <a className="btn btn--primary" href={mailto("Quero organizar meu motoclube no Rasttro")}>Quero o Rasttro no meu clube</a>
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
+              <a className="btn btn--ghost" href={whatsappUrl("Olá! Quero organizar o meu motoclube no Rasttro.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Quero o Rasttro no meu clube</a>
               <a className="btn btn--ghost" href={SITE.instagram.url} target="_blank" rel="noopener noreferrer"><InstagramIcon /> {SITE.instagram.handle}</a>
               <StoreButton app="rasttro" />
             </div>

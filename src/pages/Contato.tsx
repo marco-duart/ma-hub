@@ -2,14 +2,14 @@ import { ArrowRight, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
-import { InstagramIcon, SectionHead, WhatsAppIcon } from "@/components/Parts";
+import { AccountLink, InstagramIcon, SectionHead, WhatsAppIcon } from "@/components/Parts";
 import { SITE, SYSTEMS, mailto, whatsappUrl } from "@/site";
 
-const HOW: Record<string, { title: string; text: string; cta: string; subject: string }> = {
-  "mostra-ai": { title: "Você mesmo cria a loja", text: "Baixe o app do lojista, toque em “Criar minha loja” e responda uma pergunta por vez. Comece no plano Free.", cta: "Dúvidas sobre o MostraAi", subject: "Dúvidas sobre o MostraAi" },
-  dita: { title: "Nossa equipe cria a conta", text: "Não há cadastro aberto. Fale com a gente, deixamos a conta da empresa pronta e mostramos como conectar o WhatsApp.", cta: "Quero contratar o Dita", subject: "Quero contratar o Dita" },
-  profyla: { title: "Candidato se cadastra; empresa fala com a gente", text: "Candidatos criam a conta no app ou no site, sem custo. Empresas e recrutadores: a conta da equipe é criada por nós.", cta: "Quero contratar com o Profyla", subject: "Quero contratar com o Profyla" },
-  rasttro: { title: "A diretoria cria o clube", text: "A diretoria cria o motoclube no painel e convida os integrantes por link. O clube começa com um período de teste.", cta: "Quero o Rasttro no meu clube", subject: "Quero organizar meu motoclube no Rasttro" },
+const HOW: Record<string, { title: string; text: string; cta: string; ask: string }> = {
+  "mostra-ai": { title: "Crie a conta e monte a sua loja", text: "Crie a sua conta Maaxis grátis, cadastre o seu negócio e escolha o MostraAi. Depois é só cadastrar os produtos e gerar o QR Code. Quer ajuda para montar o cardápio? Fale com a M.A. Axis.", cta: "Quero ajuda com o MostraAi", ask: "Olá! Quero ajuda para montar a minha loja no MostraAi." },
+  dita: { title: "Crie a conta, cadastre o negócio, conecte o WhatsApp", text: "Crie a sua conta Maaxis grátis, cadastre o seu negócio, ative o Dita e conecte o WhatsApp. Se preferir, a M.A. Axis implanta com você e deixa tudo pronto para atender.", cta: "Quero ajuda para implantar o Dita", ask: "Olá! Quero ajuda para implantar o Dita no meu negócio." },
+  profyla: { title: "Candidato se cadastra; empresa cria a conta e abre a vaga", text: "Candidatos criam a conta no app ou no site, sem custo. Empresas e recrutadores criam a conta Maaxis grátis, cadastram a empresa e abrem a primeira vaga. Para mais ajuda, fale com a M.A. Axis.", cta: "Quero ajuda para contratar", ask: "Olá! Quero ajuda para contratar com o Profyla." },
+  rasttro: { title: "Entre com a sua conta Maaxis e crie o clube", text: "Entre com a sua conta Maaxis (ou crie uma grátis), crie o motoclube no painel e convide os integrantes por link. O clube começa com um período de teste e segue com a assinatura do próprio clube.", cta: "Quero o Rasttro no meu clube", ask: "Olá! Quero organizar o meu motoclube no Rasttro." },
 };
 
 export function Contato() {
@@ -29,7 +29,7 @@ export function Contato() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section" id="como-comecar" style={{ paddingTop: 0 }}>
         <div className="container">
           <Reveal className="cta-band" style={{ marginBottom: "clamp(48px,7vw,88px)" }}>
             <div>
@@ -40,7 +40,9 @@ export function Contato() {
               <a className="btn btn--primary" href={whatsappUrl("Olá! Quero uma solução do jeito do meu negócio. Pode me passar um orçamento?")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Orçamento sem compromisso</a>
             </div>
           </Reveal>
-          <SectionHead eyebrow="Como começar" title="Cada sistema começa de um jeito" />
+          <SectionHead eyebrow="Como começar" title="Comece grátis, do seu jeito">
+            Uma conta Maaxis serve para todos os apps: criar a conta, cadastrar o seu negócio e usar. Se quiser ajuda para implantar, a M.A. Axis faz com você (Suporte Axis).
+          </SectionHead>
           <div className="contact-grid">
             {SYSTEMS.map((s, i) => {
               const h = HOW[s.key]!;
@@ -50,7 +52,8 @@ export function Contato() {
                   <strong style={{ fontFamily: "var(--font-display)", fontSize: 18 }}>{h.title}</strong>
                   <p>{h.text}</p>
                   <div className="btn-row">
-                    <a className="btn btn--primary btn--sm" href={mailto(h.subject)}>{h.cta}</a>
+                    <AccountLink intent="criar_conta" className="btn btn--primary btn--sm">Criar conta grátis</AccountLink>
+                    <a className="btn btn--ghost btn--sm" href={whatsappUrl(h.ask)} target="_blank" rel="noopener noreferrer">{h.cta}</a>
                     <Link className="btn btn--ghost btn--sm" to={s.route}>Ver o {s.name} <ArrowRight size={15} /></Link>
                   </div>
                 </Reveal>

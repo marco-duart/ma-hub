@@ -1,10 +1,10 @@
-import { ArrowRight, CalendarClock, ClipboardList, FileSignature, Hand, MessageCircle, ShieldCheck, ShoppingBag, Users, Wallet } from "lucide-react";
+import { ArrowRight, ClipboardList, FileSignature, Hand, MessageCircle, ShieldCheck, ShoppingBag, Users, Wallet } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
 import { Browser, Phone, PhoneStrip } from "@/components/Media";
-import { Faq, InstagramIcon, SectionHead, StoreButton } from "@/components/Parts";
+import { AccountLink, Faq, InstagramIcon, PlanCompare, SectionHead, StoreButton, WhatsAppIcon } from "@/components/Parts";
 import type { Shot } from "@/components/Lightbox";
-import { SITE, mailto, systemByKey } from "@/site";
+import { SITE, systemByKey, whatsappUrl } from "@/site";
 
 const SYS = systemByKey("dita");
 const m = (n: string) => `/img/dita/m-${n}.webp`;
@@ -76,7 +76,7 @@ export function Dita() {
       <Seo route="/dita" />
 
       {/* ---------- herói ---------- */}
-      <section className="hero hero--product">
+      <section className="hero hero--product" id="inicio">
         <div className="container hero__grid">
           <div>
             <div className="hero__badge"><img src={SYS.icon} alt="" width={44} height={44} /> Dita <span>Atenda</span></div>
@@ -85,11 +85,12 @@ export function Dita() {
               O Dita é o ERP conversacional que responde seus clientes com o seu catálogo, monta o pedido, acompanha a cobrança e chama você quando a conversa precisa de uma pessoa. Mais conversas. Mais negócios.
             </p>
             <div className="btn-row">
-              <a className="btn btn--primary" href={SYS.web.url} target="_blank" rel="noopener noreferrer">Abrir o painel <ArrowRight size={18} /></a>
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
+              <a className="btn btn--ghost" href={SYS.openUrl} target="_blank" rel="noopener noreferrer">Abrir no navegador</a>
               <StoreButton app="dita" />
             </div>
             <div className="chips hero__meta">
-              <span className="chip">Painel no computador</span><span className="chip">App Android</span><span className="chip">Responde 24 horas</span>
+              <span className="chip chip--accent">Grátis para começar</span><span className="chip">Painel no computador</span><span className="chip">App Android</span><span className="chip">Responde 24 horas</span>
             </div>
           </div>
           <div className="duo">
@@ -309,8 +310,18 @@ export function Dita() {
         </div>
       </section>
 
+      {/* ---------- grátis e Suporte Axis ---------- */}
+      <section className="section section--alt" id="planos">
+        <div className="container">
+          <SectionHead eyebrow="Planos" title="Comece grátis. Cresça com o Suporte Axis." center>
+            Crie a sua conta Maaxis, cadastre o seu negócio e use o Dita de graça, com a sua própria IA. Com o Suporte Axis, o Dita usa a IA da M.A. Axis e ganha as funções de cobrança.
+          </SectionHead>
+          <PlanCompare system="dita" />
+        </div>
+      </section>
+
       {/* ---------- perguntas ---------- */}
-      <section className="section section--alt">
+      <section className="section">
         <div className="container">
           <SectionHead eyebrow="Perguntas frequentes" title="O que mais perguntam sobre o Dita" center />
           <Faq items={[
@@ -318,22 +329,25 @@ export function Dita() {
             { q: "E se o cliente quiser falar com uma pessoa?", a: "A conversa passa para você e aparece como “Esperando você”, no app e no painel. Você responde, e quando terminar toca em Devolver ao Dita." },
             { q: "O Dita inventa preços ou promessas?", a: "Não. Tudo o que ele diz vem do catálogo, das perguntas de cada produto e das perguntas frequentes que a sua loja cadastrou. O que não está cadastrado, ele passa para você." },
             { q: "Funciona só no celular?", a: "Funciona nos dois: painel completo no computador e app no Android, com o mesmo login. O que você muda em um aparece no outro. Em qualquer outro aparelho, use o painel pelo navegador." },
-            { q: "Como contrato?", a: <><p>A conta da empresa é criada pela nossa equipe: não há cadastro aberto. Fale com a gente e deixamos tudo pronto para você começar.</p><p>O plano define o limite mensal de mensagens de clientes, e você acompanha o uso no app.</p></> },
+            { q: "Como começo?", a: <><p>Crie a sua conta Maaxis grátis, cadastre o seu negócio, ative o Dita e conecte o WhatsApp. Se preferir ajuda, a M.A. Axis implanta com você.</p><p>O plano define o limite mensal de mensagens de clientes, e você acompanha o uso no app.</p></> },
+            { q: "Uso a minha própria IA no Dita?", a: "No gratuito, sim: o Dita responde com uma IA que você mesmo conecta. Com o Suporte Axis, ele usa a IA da M.A. Axis, que resolve mais conversas sozinha." },
+            { q: "Preciso pagar para usar?", a: "Não para começar. O gratuito tem limites de produtos, de mensagens por mês e de atendentes. As funções de lembrete, cobrança e contratos, e os limites maiores, vêm com o Suporte Axis." },
             { q: "Posso testar antes de liberar para os clientes?", a: "Pode. O simulador “Testar como cliente” conversa como um cliente de verdade, sem enviar nada ao WhatsApp e sem gastar o limite do plano." },
           ]} />
         </div>
       </section>
 
       {/* ---------- CTA ---------- */}
-      <section className="section">
+      <section className="section" id="comece">
         <div className="container">
           <Reveal className="cta-band">
             <div>
               <h2>Mais conversas. Mais negócios.</h2>
-              <p>Quer ver o Dita atendendo a sua loja? Chame a gente e mostramos com o seu ramo.</p>
+              <p>Crie a conta grátis e comece hoje. Quer ver o Dita atendendo a sua loja, ou precisa de ajuda para implantar? Chame a gente no WhatsApp e mostramos com o seu ramo.</p>
             </div>
             <div className="cta-band__actions">
-              <a className="btn btn--primary" href={mailto("Quero contratar o Dita")}><CalendarClock size={18} /> Quero contratar o Dita</a>
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
+              <a className="btn btn--ghost" href={whatsappUrl("Olá! Quero ajuda para implantar o Dita no meu negócio.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Quero ajuda para implantar</a>
               <a className="btn btn--ghost" href={SITE.instagram.url} target="_blank" rel="noopener noreferrer"><InstagramIcon /> {SITE.instagram.handle}</a>
               <StoreButton app="dita" />
             </div>

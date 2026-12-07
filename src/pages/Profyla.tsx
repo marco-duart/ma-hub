@@ -2,9 +2,9 @@ import { ArrowRight, BarChart3, Brain, FileUp, Kanban, ShieldCheck, UserRoundSea
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
 import { Browser, Phone, PhoneStrip } from "@/components/Media";
-import { Faq, InstagramIcon, SectionHead, StoreButton, Tabs } from "@/components/Parts";
+import { AccountLink, Faq, InstagramIcon, PlanCompare, SectionHead, StoreButton, Tabs, WhatsAppIcon } from "@/components/Parts";
 import type { Shot } from "@/components/Lightbox";
-import { SITE, mailto, systemByKey } from "@/site";
+import { SITE, systemByKey, whatsappUrl } from "@/site";
 
 const SYS = systemByKey("profyla");
 const m = (n: string) => `/img/profyla/m-${n}.webp`;
@@ -52,7 +52,7 @@ export function Profyla() {
       <Seo route="/profyla" />
 
       {/* ---------- herói ---------- */}
-      <section className="hero hero--product">
+      <section className="hero hero--product" id="inicio">
         <div className="container hero__grid">
           <div>
             <div className="hero__badge"><img src={SYS.icon} alt="" width={44} height={44} /> Profyla <span>Contrate</span></div>
@@ -61,11 +61,12 @@ export function Profyla() {
               Recrutamento e seleção com perfis completos: currículo, testes DISC e Eneagrama e todas as etapas do processo em um só lugar. Site para recrutadores e candidatos, app para o candidato.
             </p>
             <div className="btn-row">
-              <a className="btn btn--primary" href={SYS.web.url} target="_blank" rel="noopener noreferrer">Abrir o Profyla <ArrowRight size={18} /></a>
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
+              <a className="btn btn--ghost" href={SYS.openUrl} target="_blank" rel="noopener noreferrer">Abrir no navegador</a>
               <StoreButton app="profyla" />
             </div>
             <div className="chips hero__meta">
-              <span className="chip">Para recrutadores</span><span className="chip">Para candidatos</span><span className="chip chip--accent">DISC e Eneagrama</span>
+              <span className="chip chip--accent">Grátis para começar</span><span className="chip">Para recrutadores</span><span className="chip">Para candidatos</span><span className="chip chip--accent">DISC e Eneagrama</span>
             </div>
           </div>
           <div className="duo">
@@ -277,13 +278,23 @@ export function Profyla() {
         </div>
       </section>
 
+      {/* ---------- grátis e Suporte Axis ---------- */}
+      <section className="section section--alt" id="planos">
+        <div className="container">
+          <SectionHead eyebrow="Para quem contrata" title="Comece grátis. Cresça com o Suporte Axis." center>
+            Candidatos usam o Profyla de graça. Quem recruta cria a conta Maaxis, cadastra a empresa e abre o primeiro processo seletivo sem pagar. Para mais vagas ao mesmo tempo, busca de talentos e exportação, vem o Suporte Axis.
+          </SectionHead>
+          <PlanCompare system="profyla" />
+        </div>
+      </section>
+
       {/* ---------- perguntas ---------- */}
-      <section className="section section--alt">
+      <section className="section">
         <div className="container">
           <SectionHead eyebrow="Perguntas frequentes" title="O que mais perguntam sobre o Profyla" center />
           <Faq items={[
             { q: "O candidato precisa pagar?", a: "O candidato cria a conta, monta o perfil e se candidata às vagas sem custo." },
-            { q: "Como uma empresa começa a usar?", a: "As contas da equipe de recrutamento são criadas pela nossa equipe, com a empresa e as vagas cadastradas. Fale com a gente e combinamos o início." },
+            { q: "Como uma empresa começa a usar?", a: "Crie a sua conta Maaxis grátis, cadastre a empresa, ative o Profyla e abra a primeira vaga. Se quiser ajuda para implantar e conduzir os processos, fale com a gente." },
             { q: "O app é só para candidatos?", a: "Sim. O app Android é do candidato. A equipe de recrutamento usa o site, que funciona no navegador do computador." },
             { q: "Os testes DISC e Eneagrama decidem quem passa?", a: "Não. Eles descrevem tendências de comportamento, não são testes psicológicos validados, não são diagnóstico e não eliminam ninguém. As decisões do processo são tomadas por pessoas." },
             { q: "O que acontece com o currículo que eu importo?", a: "O arquivo é lido no servidor do Profyla, sem enviar a terceiros, e nada é salvo antes de você revisar e confirmar. Você pode excluir a conta e os dados quando quiser." },
@@ -293,16 +304,17 @@ export function Profyla() {
       </section>
 
       {/* ---------- CTA ---------- */}
-      <section className="section">
+      <section className="section" id="comece">
         <div className="container">
           <Reveal className="cta-band">
             <div>
               <h2>Conectando talentos a oportunidades.</h2>
-              <p>Procurando vaga? Baixe o app. Quer contratar com o Profyla? Chame a gente.</p>
+              <p>Procurando vaga? Baixe o app. Quer contratar? Crie a conta grátis, ou chame a gente para ajudar a começar.</p>
             </div>
             <div className="cta-band__actions">
+              <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
+              <a className="btn btn--ghost" href={whatsappUrl("Olá! Quero ajuda para contratar com o Profyla.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Quero ajuda para contratar</a>
               <StoreButton app="profyla" />
-              <a className="btn btn--primary" href={mailto("Quero contratar com o Profyla")}>Quero contratar com o Profyla</a>
               <a className="btn btn--ghost" href={SITE.instagram.url} target="_blank" rel="noopener noreferrer"><InstagramIcon /> {SITE.instagram.handle}</a>
             </div>
           </Reveal>
