@@ -2,7 +2,7 @@
 
 > **Fase:** F2f (publicar quando o Core e pelo menos o MostraAi estiverem no ar) · **Data:** 25/11/2026
 >
-> Leia antes: `../maaxis-core/project.md` §1 (estratégia) e §10.2 (o que é gratuito e o que é Suporte Axis).
+> Leia antes: `../maaxis-core-server/project.md` §1 (estratégia) e §10.2 (o que é gratuito e o que é Suporte Axis).
 > O site é React 19 + Vite 8 com tokens em CSS, `src/site.ts` (dados), `src/meta.json` + `scripts/prerender.mjs`
 > (SEO por rota) e `src/analytics.ts` (eventos do GA4).
 
