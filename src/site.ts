@@ -14,6 +14,13 @@ export const SITE = {
   },
   instagram: { handle: "@maaxis.tech", url: "https://www.instagram.com/maaxis.tech/" },
   forja: { handle: "@forjamithril.3d", url: "https://www.instagram.com/forjamithril.3d/" },
+  /** Portal "Minha conta Maaxis" (login único, empresas, equipe e plano). O portal abre na tela de entrada, onde há "Entrar" e "Criar conta grátis". */
+  account: {
+    url: "https://conta.ma-axis.com.br",
+    signupUrl: "https://conta.ma-axis.com.br/",
+    /** Página do portal para baixar os dados e excluir a conta (passo a passo em /excluir-conta). */
+    privacyUrl: "https://conta.ma-axis.com.br/privacidade",
+  },
 } as const;
 
 export const mailto = (subject: string): string =>
@@ -21,6 +28,11 @@ export const mailto = (subject: string): string =>
 
 export const whatsappUrl = (text?: string): string =>
   text ? `${SITE.whatsapp.url}?text=${encodeURIComponent(text)}` : SITE.whatsapp.url;
+
+/** O que a pessoa quer fazer no portal. Vira o evento do Google Analytics (`data-evento` no link; ver analytics.ts). */
+export type AccountIntent = "criar_conta" | "entrar";
+
+export const accountHref = (intent: AccountIntent): string => (intent === "criar_conta" ? SITE.account.signupUrl : SITE.account.url);
 
 const play = (id: string): string => `https://play.google.com/store/apps/details?id=${id}`;
 
@@ -62,6 +74,8 @@ export interface SystemInfo {
   icon: string;
   banner: string;
   web: { label: string; url: string };
+  /** Destino do botão "Abrir no navegador" (o web do app, já na tela de entrada do lojista ou da equipe). */
+  openUrl: string;
   privacy: string;
   terms?: string;
 }
@@ -71,25 +85,25 @@ export const SYSTEMS: readonly SystemInfo[] = [
     key: "mostra-ai", name: "MostraAi", route: "/mostra-ai", verb: "Mostre", slogan: "Descubra. Conecte-se. Aproveite.",
     oneLiner: "Cardápio, catálogo e agenda de serviços no QR Code, com mesas, garçom e comanda digital.",
     theme: "mostra", icon: "/img/icons/mostra-ai.webp", banner: "/img/slogans/mostra-ai.webp",
-    web: { label: "mostraai.app.br", url: "https://mostraai.app.br" }, privacy: "https://mostraai.app.br/privacy", terms: "https://mostraai.app.br/terms",
+    web: { label: "mostraai.app.br", url: "https://mostraai.app.br" }, openUrl: "https://mostraai.app.br/producer", privacy: "https://mostraai.app.br/privacy", terms: "https://mostraai.app.br/terms",
   },
   {
     key: "dita", name: "Dita", route: "/dita", verb: "Atenda", slogan: "Mais conversas. Mais negócios.",
     oneLiner: "Atende seus clientes no WhatsApp, monta o pedido, acompanha a cobrança e chama você quando precisa.",
     theme: "dita", icon: "/img/icons/dita.webp", banner: "/img/slogans/dita.webp",
-    web: { label: "dita.app.br", url: "https://www.dita.app.br" }, privacy: "https://www.dita.app.br/privacidade", terms: "https://www.dita.app.br/termos",
+    web: { label: "dita.app.br", url: "https://www.dita.app.br" }, openUrl: "https://www.dita.app.br", privacy: "https://www.dita.app.br/privacidade", terms: "https://www.dita.app.br/termos",
   },
   {
     key: "profyla", name: "Profyla", route: "/profyla", verb: "Contrate", slogan: "Conectando talentos a oportunidades.",
     oneLiner: "Recrutamento com currículo, testes DISC e Eneagrama e todas as etapas do processo seletivo.",
     theme: "profyla", icon: "/img/icons/profyla.webp", banner: "/img/slogans/profyla.webp",
-    web: { label: "profyla.app.br", url: "https://profyla.app.br" }, privacy: "https://profyla.app.br/privacidade", terms: "https://profyla.app.br/termos",
+    web: { label: "profyla.app.br", url: "https://profyla.app.br" }, openUrl: "https://profyla.app.br", privacy: "https://profyla.app.br/privacidade", terms: "https://profyla.app.br/termos",
   },
   {
     key: "rasttro", name: "Rasttro", route: "/rasttro", verb: "Organize", slogan: "Juntos na estrada. Sempre.",
     oneLiner: "Gestão completa para motoclubes: membros, mensalidades, eventos, comboios e carteirinha digital.",
     theme: "rasttro", icon: "/img/icons/rasttro.webp", banner: "/img/slogans/rasttro.webp",
-    web: { label: "rasttro.app.br", url: "https://www.rasttro.app.br" }, privacy: "https://www.rasttro.app.br/privacidade",
+    web: { label: "rasttro.app.br", url: "https://www.rasttro.app.br" }, openUrl: "https://www.rasttro.app.br", privacy: "https://www.rasttro.app.br/privacidade",
   },
 ];
 

@@ -1,5 +1,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { appById } from "@/site";
+import { Check } from "lucide-react";
+import { PLANS_NOTE, freeItems, paidItems, planRows } from "@/plans";
+import { SITE, accountHref, appById, systemByKey, whatsappUrl, type AccountIntent, type SystemKey } from "@/site";
 
 export function PlayIcon() {
   return (
@@ -118,5 +120,37 @@ export function Faq({ items }: { items: readonly { q: string; a: ReactNode }[] }
         </details>
       ))}
     </div>
+  );
+}
+
+/** Link para o portal da conta. O `data-evento` diz ao analytics.ts se é "criar_conta" ou "entrar". */
+export function AccountLink({ intent, className, children }: { intent: AccountIntent; className?: string; children: ReactNode }) {
+  return <a className={className} href={accountHref(intent)} data-evento={intent}>{children}</a>;
+}
+
+/** Duas colunas: o que vem no gratuito e o que o Suporte Axis libera. Sem `system`, mostra o resumo da Home. O valor do Suporte Axis não é informado: "consulte". */
+export function PlanCompare({ system }: { system?: SystemKey }) {
+  const rows = planRows(system);
+  const name = system ? systemByKey(system).name : null;
+  const ask = whatsappUrl(name ? `Olá! Quero saber mais sobre o Suporte Axis para usar o ${name} no meu negócio.` : "Olá! Quero saber mais sobre o Suporte Axis para o meu negócio.");
+  return (
+    <>
+      <div className="plans">
+        <div className="plan">
+          <h3>Gratuito <span className="chip chip--accent">Para começar</span></h3>
+          <p className="plan__lead">Crie a sua conta, cadastre o seu negócio e use{name ? ` o ${name}` : " os apps"} de graça, com limites.</p>
+          <ul className="ticks">{freeItems(rows).map((t) => (<li key={t}>{t}</li>))}</ul>
+          <div className="btn-row"><AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis</AccountLink></div>
+        </div>
+        <div className="plan plan--pro">
+          <h3>Suporte Axis <span className="chip chip--accent">Para crescer</span></h3>
+          <p className="plan__lead">Libera tudo de uma vez, em todos os apps, e a M.A. Axis ajuda você a colocar o negócio para funcionar.</p>
+          <ul className="ticks">{paidItems(rows).map((t) => (<li key={t}>{t}</li>))}</ul>
+          <p className="plan__price"><Check size={16} aria-hidden="true" /> Valor: consulte, de acordo com o seu negócio.</p>
+          <div className="btn-row"><a className="btn btn--primary" href={ask} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Quero o Suporte Axis</a></div>
+        </div>
+      </div>
+      <p className="plans__note">{PLANS_NOTE} Fale com a gente: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </>
   );
 }

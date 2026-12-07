@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { APPS, NAV, SITE, SYSTEMS, whatsappUrl } from "@/site";
-import { InstagramIcon, WhatsAppIcon } from "./Parts";
+import { AccountLink, InstagramIcon, WhatsAppIcon } from "./Parts";
 import { ScrollManager } from "./ScrollManager";
 import { LightboxProvider } from "./Lightbox";
 
@@ -60,6 +60,7 @@ function Header() {
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} className="nav__link">{n.label}</NavLink>
           ))}
+          <AccountLink intent="entrar" className="nav__link">Entrar</AccountLink>
           <a className="btn btn--primary btn--sm nav__cta" href={whatsappUrl("Olá! Quero conhecer as soluções da M.A. Axis para o meu negócio.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={16} /> Fale com a gente</a>
         </nav>
 
@@ -81,7 +82,9 @@ function Header() {
           ))}
           <Link to="/apps" className="drawer__link">Apps no Google Play</Link>
           <Link to="/contato" className="drawer__link">Contato e como contratar</Link>
-          <a className="btn btn--primary" href={whatsappUrl("Olá! Quero conhecer as soluções da M.A. Axis para o meu negócio.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Fale com a gente</a>
+          <AccountLink intent="entrar" className="drawer__link">Entrar na minha conta</AccountLink>
+          <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis</AccountLink>
+          <a className="btn btn--ghost" href={whatsappUrl("Olá! Quero conhecer as soluções da M.A. Axis para o meu negócio.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Fale com a gente</a>
         </div>
       )}
     </header>
@@ -117,6 +120,8 @@ function Footer() {
               <li><a href={SITE.instagram.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", gap: 8, alignItems: "center" }}><InstagramIcon size={17} /> {SITE.instagram.handle}</a></li>
               <li><a href={SITE.forja.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", gap: 8, alignItems: "center" }}><InstagramIcon size={17} /> {SITE.forja.handle} <span style={{ color: "var(--dim)" }}>(impressão 3D)</span></a></li>
               <li><Link to="/contato">Como contratar</Link></li>
+              <li><AccountLink intent="criar_conta">Criar conta grátis</AccountLink></li>
+              <li><AccountLink intent="entrar">Entrar na minha conta</AccountLink></li>
             </ul>
           </div>
         </div>
@@ -130,7 +135,10 @@ function Footer() {
                 {i < SYSTEMS.length - 1 ? " · " : " · "}
               </span>
             ))}
-            <Link to="/privacidade">este site</Link>
+            <Link to="/privacidade">conta e este site</Link>
+          </span>
+          <span>
+            Conta Maaxis: <Link to="/termos">Termos de uso</Link> · <Link to="/termos-organizacao">Termos da empresa</Link> · <Link to="/excluir-conta">Excluir conta</Link>
           </span>
         </div>
       </div>
