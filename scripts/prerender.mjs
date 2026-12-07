@@ -4,18 +4,19 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ROUTES } from "./routes.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const meta = JSON.parse(readFileSync(join(root, "src", "meta.json"), "utf8"));
 const SITE = "https://www.ma-axis.com.br";
-const ROUTES = ["/dita", "/mostra-ai", "/rasttro", "/profyla", "/apps", "/contato", "/privacidade"];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const base = readFileSync(join(dist, "index.html"), "utf8");
 
 function render(route, { noindex = false } = {}) {
   const m = meta[route];
+  if (!m) throw new Error(`Falta a rota ${route} em src/meta.json`);
   const url = `${SITE}${route === "/" ? "/" : route}`;
   const image = `${SITE}${m.image}`;
   const swap = (html, re, to) => {

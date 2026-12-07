@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
+    "test": "node --test scripts/verificar.test.mjs",
     "images": "python3 scripts/build-images.py"
   },
   "dependencies": {

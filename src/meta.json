@@ -5,23 +5,23 @@
     "image": "/img/og/home.jpg"
   },
   "/dita": {
-    "title": "Dita: atendimento e pedidos no WhatsApp com IA | M.A. Axis",
-    "description": "O Dita atende seus clientes no WhatsApp com o seu catálogo, monta o pedido, acompanha a cobrança e chama você quando precisa. Implantação e suporte de perto em Goiânia e região.",
+    "title": "Dita: atendimento no WhatsApp com IA, grátis para começar | M.A. Axis",
+    "description": "O Dita atende seus clientes no WhatsApp com o seu catálogo, monta o pedido e acompanha a cobrança. Crie a conta grátis e comece; com o Suporte Axis, implantação e ajuda de perto em Goiânia e região.",
     "image": "/img/og/dita.jpg"
   },
   "/mostra-ai": {
-    "title": "MostraAi: cardápio, catálogo e agenda no QR Code | M.A. Axis",
-    "description": "Cardápio, catálogo ou agenda de serviços no QR Code, com mesas, chamada de garçom e comanda digital. Plano gratuito para começar e ajuda na implantação em Goiânia e região.",
+    "title": "MostraAi: cardápio e agenda no QR Code, grátis para começar | M.A. Axis",
+    "description": "Cardápio, catálogo ou agenda de serviços no QR Code, com mesas, chamada de garçom e comanda digital. Crie a conta grátis para começar; com o Suporte Axis, ajuda na implantação em Goiânia e região.",
     "image": "/img/og/mostra-ai.jpg"
   },
   "/rasttro": {
     "title": "Rasttro: gestão completa para motoclubes | M.A. Axis",
-    "description": "Membros, mensalidades, reuniões, eventos, comboios e carteirinha digital do seu motoclube, no painel da diretoria e no app do integrante.",
+    "description": "Membros, mensalidades, reuniões, eventos, comboios e carteirinha digital do seu motoclube, no painel da diretoria e no app do integrante. Entre com a sua conta Maaxis grátis e comece o período de teste.",
     "image": "/img/og/rasttro.jpg"
   },
   "/profyla": {
-    "title": "Profyla: recrutamento com perfis completos | M.A. Axis",
-    "description": "Currículo, testes DISC e Eneagrama, kanban do processo seletivo e entrevistas em um só lugar. Site para recrutadores e candidatos, app Android para o candidato.",
+    "title": "Profyla: recrutamento com perfis completos, grátis para começar | M.A. Axis",
+    "description": "Currículo, testes DISC e Eneagrama, kanban do processo seletivo e entrevistas em um só lugar. Crie a conta grátis e abra a primeira vaga; site para recrutadores e candidatos, app Android para o candidato.",
     "image": "/img/og/profyla.jpg"
   },
   "/apps": {
@@ -30,13 +30,28 @@
     "image": "/img/og/home.jpg"
   },
   "/contato": {
-    "title": "Fale com a M.A. Axis pelo WhatsApp | Goiânia e região",
-    "description": "Agende uma conversa ou visita no seu comércio em Goiânia, Aparecida de Goiânia, Senador Canedo ou Trindade. Orçamento sem compromisso, implantação e suporte de perto.",
+    "title": "Fale com a M.A. Axis: conta grátis e Suporte Axis | Goiânia e região",
+    "description": "Crie a conta grátis ou fale pelo WhatsApp para agendar uma conversa ou visita no seu comércio em Goiânia, Aparecida de Goiânia, Senador Canedo ou Trindade. Suporte Axis, implantação e orçamento sem compromisso.",
     "image": "/img/og/home.jpg"
   },
   "/privacidade": {
-    "title": "Privacidade deste site | M.A. Axis",
-    "description": "Como este site mede a audiência com o Google Analytics, sem anúncios e sem formulários, e onde ficam as políticas de privacidade de cada sistema.",
+    "title": "Política de Privacidade da conta e deste site | M.A. Axis",
+    "description": "Como a M.A. Axis trata os dados da sua conta, e como este site mede a audiência com o Google Analytics, sem anúncios e sem formulários. Texto provisório, em revisão.",
+    "image": "/img/og/home.jpg"
+  },
+  "/termos": {
+    "title": "Termos de Uso da Conta Maaxis | M.A. Axis",
+    "description": "As regras para usar a sua conta Maaxis, que entra no Dita, no MostraAi, no Profyla e no Rasttro, com o plano gratuito e o Suporte Axis. Texto provisório, em revisão.",
+    "image": "/img/og/home.jpg"
+  },
+  "/termos-organizacao": {
+    "title": "Termos de Uso da Empresa na conta Maaxis | M.A. Axis",
+    "description": "As regras para a empresa que você cadastra na conta Maaxis: responsabilidades do dono, dados dos seus clientes, planos e acesso da equipe da M.A. Axis. Texto provisório, em revisão.",
+    "image": "/img/og/home.jpg"
+  },
+  "/excluir-conta": {
+    "title": "Como excluir a sua conta Maaxis | M.A. Axis",
+    "description": "Passo a passo para baixar os seus dados e excluir a sua conta Maaxis pelo portal ou pelos aplicativos, e o que acontece com os seus dados.",
     "image": "/img/og/home.jpg"
   },
   "/404": {
