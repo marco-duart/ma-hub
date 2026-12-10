@@ -6,7 +6,6 @@ import { SITE } from "@/site";
 /**
  * Como excluir a conta: passo a passo que a Google Play pede como página pública. Segue o que o Core faz (project.md §7.8):
  * a exclusão acontece no portal (Privacidade e dados) ou no item "Excluir minha conta" de cada aplicativo.
- * Prazos e canal de atendimento são [DONO]/[ADVOGADO]: os marcadores ficam visíveis até o texto ser fechado.
  */
 export function ExcluirConta() {
   return (
@@ -35,12 +34,12 @@ export function ExcluirConta() {
           <li>Você sai de todas as empresas e de todos os aparelhos.</li>
           <li>As empresas em que você era a única pessoa também são excluídas.</li>
           <li>Cada aplicativo apaga ou anonimiza o que guardava sobre você.</li>
-          <li>Cópias de segurança: os dados excluídos somem delas depois de <mark className="marker">[DONO: prazo de rotação dos backups]</mark>.</li>
-          <li>Registros de segurança e do aceite dos termos ficam guardados pelo prazo que a lei pede: <mark className="marker">[ADVOGADO: prazo, por exemplo 5 anos]</mark>.</li>
+          <li>Cópias de segurança: os dados excluídos somem delas em até 30 dias.</li>
+          <li>Registros de segurança e do aceite dos termos ficam guardados pelo prazo que a lei pede: 6 meses para os registros de acesso (Marco Civil da Internet) e 5 anos para os registros de aceite e de segurança.</li>
         </ul>
 
         <h2>Não consegue entrar?</h2>
-        <p>Escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a> pelo e-mail do cadastro. Respondemos em até <mark className="marker">[DONO/ADVOGADO: prazo de resposta ao titular, por exemplo 15 dias]</mark>. <mark className="marker">[DONO: e-mail oficial de privacidade, no lugar do atual]</mark></p>
+        <p>Escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a> pelo e-mail do cadastro. Respondemos em até 15 dias.</p>
 
         <p>Mais detalhes na <Link to="/privacidade">Política de Privacidade</Link>.</p>
         <LegalLinks exclude="/excluir-conta" />

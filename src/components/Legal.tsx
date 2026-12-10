@@ -1,17 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { SITE } from "@/site";
 
-/** Aviso do topo dos textos legais. Sai quando o dono e o advogado fecharem o texto (e os marcadores [DONO] e [ADVOGADO] também). */
-export function DraftNotice() {
-  return (
-    <aside className="draft-notice" role="note" aria-label="Aviso sobre este texto">
-      <strong>Texto provisório, em revisão.</strong> Este documento é um rascunho e ainda não vale como texto final. Os trechos marcados com <mark className="marker">[DONO]</mark> e <mark className="marker">[ADVOGADO]</mark> são decisões que faltam. Dúvidas: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-    </aside>
-  );
-}
-
-/** Casca das páginas legais: título, aviso de rascunho e o texto. */
+/** Casca das páginas legais: título e o texto. */
 export function LegalPage({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
   return (
     <>
@@ -23,7 +13,6 @@ export function LegalPage({ eyebrow, title, children }: { eyebrow: string; title
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <DraftNotice />
           <div className="prose">{children}</div>
         </div>
       </section>

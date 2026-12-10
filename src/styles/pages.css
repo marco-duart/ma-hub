@@ -237,8 +237,6 @@ a.mshot { display: block; text-decoration: none; }
 @media (max-width: 900px) { .linked { grid-template-columns: 1fr; } }
 
 /* ---------- textos legais (provisórios) ---------- */
-.draft-notice { max-width: 760px; margin-bottom: 28px; padding: 16px 20px; border-radius: var(--r-lg); border: 1px solid rgba(255, 196, 23, 0.55); background: rgba(255, 196, 23, 0.1); color: var(--text); font-size: 15.5px; }
-.draft-notice strong { color: #ffc417; }
 .prose mark.marker { background: rgba(255, 196, 23, 0.18); color: #ffd966; border-radius: 6px; padding: 1px 6px; font-weight: 600; }
 .prose h3 { font-size: 20px; color: var(--text); margin-top: 8px; }
 .prose strong { color: var(--text); }

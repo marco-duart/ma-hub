@@ -1,63 +1,86 @@
-**Versão:** 2026-12-05 · **Última atualização:** [DONO: data]
+**Versão:** 2026-12-10 · **Em vigor desde:** 10 de dezembro de 2026
 
 ## 1. Quem é o responsável
 
-A **M.A. Axis** (Maaxis), CNPJ 61.580.959/0001-38, é a **controladora** dos dados da sua **Conta Maaxis**. Encarregado (DPO) e canal de privacidade: [DONO: nome e e-mail; hoje o site usa maaxis.tech@gmail.com].
+A **M.A. Axis** (Maaxis), CNPJ 61.580.959/0001-38, com endereço na Rua SV-4, quadra 4, lote 13, casa 1, Sonho Verde, Senador Canedo, Goiás, CEP 75260-710, é a **controladora** dos dados da sua **Conta Maaxis**, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).
 
-Esta política cobre a **conta, o login e o portal**. O tratamento feito dentro de cada sistema (Dita, MostraAi, Profyla, Rasttro) segue também a política do próprio sistema. Os dados de clientes que **a sua empresa** cadastra são tratados conforme os Termos de Uso da Empresa (nesse caso a empresa é a controladora e a Maaxis atua como operadora).
+**Canal de privacidade:** maaxis.tech@gmail.com. A Maaxis é agente de tratamento de pequeno porte e, como permite o art. 11 da Resolução CD/ANPD nº 2/2022, não indicou encarregado: este canal recebe e responde os pedidos dos titulares e as comunicações da Autoridade Nacional de Proteção de Dados (ANPD).
 
-## 2. Quais dados coletamos e para quê
+Esta política cobre a **conta, o login e o portal**. O que acontece dentro de cada sistema (Dita, MostraAi, Profyla e Rasttro) segue também a política de privacidade do próprio sistema. Os dados de clientes, candidatos e membros que **a sua empresa** cadastra são tratados conforme os Termos de Uso da Empresa: nesse caso a empresa é a controladora e a Maaxis atua como **operadora**, tratando os dados em nome dela.
+
+## 2. Quais dados tratamos, para quê e com qual base legal
 
 | Dado | Quando | Para que | Base legal (LGPD) |
 |---|---|---|---|
-| Nome, e-mail, senha (guardada de forma irreversível) | Cadastro | Criar e proteger a conta, entrar | Execução de contrato (art. 7º, V) |
-| Telefone/WhatsApp (opcional) | Cadastro ou perfil | Contato e avisos que você pedir | Consentimento (art. 7º, I) |
-| Foto de perfil (opcional) | Perfil | Exibir no portal e nos apps | Consentimento |
-| Dados da empresa: nome, WhatsApp, e-mail, CNPJ/CPF, razão social, endereço (CEP) | Criar empresa | Identificar a empresa, ativar sistemas, cobrança e suporte | Execução de contrato |
-| Equipe: quem participa de cada empresa e com qual papel | Convites | Controlar quem acessa o quê | Execução de contrato |
-| Aceite dos termos (data, IP e aparelho) | Cadastro e primeiro acesso da empresa | Prova do consentimento | Obrigação legal e exercício regular de direitos (art. 7º, II e VI) |
-| Sessões, IP, aparelho, tentativas de login, bloqueios | Uso | Segurança, prevenção a fraude, bloqueio de acessos suspeitos | Legítimo interesse (art. 7º, IX) |
-| Registro de auditoria de ações sensíveis (troca de senha, exclusão, suporte) | Uso | Segurança e prestação de contas | Legítimo interesse |
-| Dados enviados pela IA do Dita | Só se você ativar a IA própria | Ver seção 6 | Consentimento |
+| Nome, e-mail e senha (guardada de forma irreversível) | Cadastro | Criar e proteger a conta e permitir a entrada | Execução de contrato (art. 7º, V) |
+| Telefone ou WhatsApp (opcional) | Cadastro ou perfil | Contato e avisos que você pedir | Consentimento (art. 7º, I) |
+| Foto de perfil (opcional) | Perfil | Exibir no portal e nos aplicativos | Consentimento (art. 7º, I) |
+| Dados da empresa: nome, WhatsApp, e-mail, CNPJ ou CPF, razão social e endereço | Criação da empresa | Identificar a empresa, ativar sistemas, emitir cobranças e prestar suporte | Execução de contrato (art. 7º, V) |
+| Equipe: quem participa de cada empresa e com qual papel | Convites | Controlar quem acessa o quê | Execução de contrato (art. 7º, V) |
+| Aceite dos termos (data, IP e aparelho) | Cadastro e novas versões | Comprovar o aceite | Cumprimento de obrigação legal e exercício regular de direitos (art. 7º, II e VI) |
+| Registros de acesso: data, hora e IP | Cada acesso | Guarda exigida pelo Marco Civil da Internet | Obrigação legal (art. 7º, II; Lei 12.965/2014, art. 15) |
+| Sessões, aparelho, tentativas de entrada e bloqueios | Uso | Segurança e prevenção a fraudes | Legítimo interesse (art. 7º, IX) e prevenção à fraude (art. 11, II, "g", quando couber) |
+| Registro de ações sensíveis (troca de senha, exclusão, sessões de suporte) | Uso | Segurança e prestação de contas | Legítimo interesse (art. 7º, IX) |
 
-Não pedimos dados sensíveis (saúde, religião etc.) na conta. Não vendemos seus dados nem os usamos para publicidade de terceiros.
+**Não pedimos dados sensíveis** (saúde, religião, origem racial, biometria etc.) na conta. **Não vendemos** os seus dados e não os usamos para publicidade de terceiros. Não tomamos decisões sobre você exclusivamente por meios automatizados na conta.
 
 ## 3. Com quem compartilhamos
 
-- **Os sistemas que você usa** (Dita, MostraAi, Profyla, Rasttro): recebem nome, e-mail, telefone, foto e o papel da pessoa na empresa, para você não precisar cadastrar duas vezes.
-- **Equipe da Maaxis em sessão de suporte:** somente quando a empresa autoriza (seção 5).
-- **Prestadores que processam dados em nosso nome:** hospedagem/servidores [DONO: provedor e país], envio de e-mail [DONO: provedor SMTP], armazenamento de imagens (Cloudinary) e, quando você ativar os recebimentos, o provedor de pagamentos (Mercado Pago, pela plataforma de pagamentos da M.A. Axis). **[ADVOGADO: lista final de operadores e eventual transferência internacional, art. 33.]**
-- **Autoridades**, quando a lei ou ordem judicial exigir.
+- **Os sistemas que você usa** (Dita, MostraAi, Profyla e Rasttro), todos da Maaxis: recebem nome, e-mail, telefone, foto e o seu papel na empresa, para você não precisar se cadastrar de novo.
+- **Prestadores que tratam dados em nosso nome (operadores)**, contratados com obrigação de sigilo e segurança: servidores de hospedagem (VPS), serviço de envio de e-mails, armazenamento de imagens (Cloudinary) e, quando a sua empresa ativar os recebimentos, o provedor de pagamentos (Mercado Pago), por meio da plataforma de pagamentos da M.A. Axis.
+- **Equipe da Maaxis em sessão de suporte**, somente nas condições da seção 5.
+- **Autoridades públicas**, quando a lei ou uma ordem judicial exigir.
+
+**Transferência internacional:** alguns prestadores podem guardar dados fora do Brasil (por exemplo, o armazenamento de imagens). Nesses casos, a transferência segue o art. 33 da LGPD e a Resolução CD/ANPD nº 19/2024, com cláusulas contratuais que garantem proteção equivalente à lei brasileira.
 
 ## 4. Por quanto tempo guardamos
 
-- **Conta:** enquanto ela existir. Ao excluir, apagamos e-mail, telefone, senha e foto e trocamos o nome por "Conta excluída" imediatamente.
-- **Registros de segurança e de aceite dos termos:** guardados pelo prazo necessário para defesa em disputas e obrigações legais [ADVOGADO: prazo, por exemplo 5 anos].
-- **Registros da troca de informações entre os sistemas:** 180 dias.
-- **Backups:** [DONO: prazo de rotação] depois do qual os dados excluídos somem também deles.
+- **Dados da conta:** enquanto a conta existir. Ao excluir a conta, apagamos na hora o e-mail, o telefone, a senha e a foto, e o nome passa a aparecer como "Conta excluída".
+- **Registros de acesso (data, hora e IP):** **6 meses**, como exige o art. 15 do Marco Civil da Internet, ou por mais tempo se houver ordem judicial.
+- **Registros de aceite dos termos, de segurança e de auditoria:** **5 anos**, prazo em que podem ser necessários para defesa em processos (art. 27 do Código de Defesa do Consumidor e art. 7º, VI, da LGPD).
+- **Registros da troca de informações entre os sistemas:** **180 dias**.
+- **Cópias de segurança (backups):** os dados excluídos somem delas em até **30 dias**.
+- **Dados fiscais e de cobrança** do Suporte Axis: pelo prazo exigido pela legislação tributária.
 
-## 5. Acesso da equipe Maaxis à sua empresa (Suporte Axis)
+Terminado o prazo, os dados são eliminados ou anonimizados.
 
-A equipe só entra na sua empresa por uma **sessão de suporte**: ela exige que a sua empresa tenha liberado essa permissão, tem motivo, dura de 1 a 12 horas, aparece para o dono da empresa e fica registrada na auditoria. Você pode desligar a permissão no portal. [DONO: confirmar se a permissão nasce ligada ou desligada.]
+## 5. Acesso da equipe Maaxis à sua empresa
 
-## 6. IA do Dita
+A equipe da Maaxis só entra na sua empresa por uma **sessão de suporte**. Ela exige que a empresa tenha a permissão de suporte ligada, tem um motivo registrado, dura de 1 a 12 horas, aparece para o dono da empresa e fica no registro de auditoria. A permissão vem **ligada** quando a empresa é criada, para permitir o atendimento, e o dono pode **desligá-la a qualquer momento** no portal.
 
-No plano gratuito do Dita, a IA usa uma **chave de IA que é sua**. Quando você a ativa, o texto das conversas enviado ao provedor que **você** escolheu passa por um filtro que retira dados pessoais conhecidos (telefones, documentos, e-mails) antes do envio. [DONO: decidir se o nome e os valores da última resposta da loja são retirados também.] A política do provedor de IA escolhido por você se aplica a esse envio. No Suporte Axis, a IA é a da Maaxis [DONO/ADVOGADO: operador e regras].
+## 6. Inteligência artificial no Dita
 
-## 7. Seus direitos (art. 18 da LGPD)
+- **Plano gratuito:** a IA usa uma chave de IA que é **sua** e um provedor que **você** escolhe. Antes do envio, o texto das conversas passa por um filtro que retira dados pessoais conhecidos, como telefones, documentos e e-mails. A política do provedor escolhido por você se aplica a esse envio.
+- **Suporte Axis:** a IA é contratada pela Maaxis, que atua como operadora em nome da empresa, com o mesmo filtro.
+- A IA pode errar: confira respostas importantes antes de usá-las.
 
-Você pode: confirmar que tratamos seus dados e acessá-los; corrigir dados; pedir **portabilidade** (o portal tem o botão "Baixar meus dados"); pedir a **exclusão** (portal ou aplicativos); revogar consentimentos; pedir informação sobre com quem compartilhamos; e se opor a tratamentos feitos com base em legítimo interesse. Responderemos em até [DONO/ADVOGADO: prazo, por exemplo 15 dias]. Você também pode reclamar à ANPD.
+## 7. Seus direitos
+
+Pelo art. 18 da LGPD, você pode, a qualquer momento e sem custo:
+
+- confirmar se tratamos os seus dados e ter acesso a eles;
+- corrigir dados incompletos, inexatos ou desatualizados;
+- pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários ou tratados em desacordo com a lei;
+- pedir a **portabilidade** (no portal, o botão "Baixar meus dados" entrega uma cópia completa);
+- pedir a **exclusão** dos dados tratados com base no seu consentimento e **excluir a conta** pelo portal ou pelos aplicativos;
+- saber com quem compartilhamos os seus dados;
+- saber que pode negar o consentimento e quais as consequências disso;
+- **revogar o consentimento** dado;
+- **se opor** a tratamento feito com base em legítimo interesse, quando ele não cumprir a lei;
+- pedir a revisão de decisões tomadas exclusivamente por meios automatizados.
+
+Faça o pedido no portal ou pelo canal de privacidade, a partir do e-mail cadastrado. Respondemos de imediato, em formato simplificado, ou em até **15 dias**, com a resposta completa, como prevê o art. 19 da LGPD. Você também pode reclamar à **ANPD** (www.gov.br/anpd).
 
 ## 8. Segurança
 
-Senhas guardadas de forma protegida e irreversível, conexão criptografada (HTTPS), sessões que podem ser encerradas, bloqueio contra tentativas repetidas, registro de auditoria e acesso de equipe somente por sessão de suporte. Nenhum sistema é 100% seguro; em caso de incidente com risco relevante, avisaremos você e a ANPD conforme a lei.
+Usamos senhas guardadas de forma irreversível, conexão criptografada (HTTPS), sessões que podem ser encerradas a qualquer momento, bloqueio contra tentativas repetidas, registro de auditoria, acesso da equipe somente por sessão de suporte e servidores com acesso restrito. Nenhum sistema é totalmente imune a falhas. Se ocorrer um incidente de segurança que possa causar risco ou dano relevante a você, avisaremos você e a ANPD nos prazos da Resolução CD/ANPD nº 15/2024, informando o que aconteceu, quais dados foram afetados e o que fazer.
 
 ## 9. Crianças e adolescentes
 
-A Conta Maaxis é para maiores de 18 anos. **[ADVOGADO: se Profyla/MostraAi Cliente admitirem menores, incluir regras do art. 14.]**
+A Conta Maaxis é **exclusiva para maiores de 18 anos**, e os nossos sistemas não são dirigidos a crianças e adolescentes. Não coletamos de propósito dados de menores de 18 anos. Se soubermos que uma conta pertence a menor, ela será encerrada e os dados excluídos, como prevê o art. 14 da LGPD e o Estatuto Digital da Criança e do Adolescente (Lei 15.211/2025). Se você souber de um caso assim, avise pelo canal de privacidade.
 
 <!--este-site-->
 
-## 11. Mudanças
+## 11. Mudanças nesta política
 
-Se esta política mudar de forma relevante, publicamos a nova versão e pedimos novo aceite.
+Se esta política mudar de forma relevante, publicaremos a nova versão nesta página, avisaremos no portal ou por e-mail e pediremos um novo aceite quando a lei exigir. A data da versão em vigor fica no topo desta página.

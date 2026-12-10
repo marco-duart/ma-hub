@@ -1,6 +1,6 @@
 // Verificações simples do site, sem dependências (rodam com `npm test`, que usa o executor de testes do Node).
 // Conferem: rotas x meta.json x sitemap x App.tsx, dados do portal em site.ts, eventos do analytics, o plano gratuito x Suporte Axis,
-// os textos legais provisórios (marcadores e aviso) e o vocabulário proibido. Se o `dist/` existir (depois de `npm run build`),
+// os textos legais finais (sem marcadores, com CNPJ e endereço) e o vocabulário proibido. Se o `dist/` existir (depois de `npm run build`),
 // conferem também o HTML pré-renderizado de cada rota.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -104,14 +104,16 @@ test("plano gratuito x Suporte Axis: sem preço inventado e com cobertura por si
   assert.equal(planRows("rasttro").length, 0, "Rasttro não entra no Suporte Axis");
 });
 
-test("textos legais seguem provisórios, com marcadores e aviso visíveis", () => {
+test("textos legais finais: sem marcadores de rascunho e com os dados do fornecedor", () => {
   for (const f of ["termos-da-conta.md", "termos-da-empresa.md", "politica-de-privacidade.md"]) {
-    assert.match(read("src", "legal", f), /\[(DONO|ADVOGADO)/, `${f} sem marcadores`);
+    const text = read("src", "legal", f);
+    assert.doesNotMatch(text, /\[(DONO|ADVOGADO)/, `${f} ainda tem marcadores`);
+    assert.match(text, /61\.580\.959\/0001-38/, `${f} sem o CNPJ`);
+    assert.match(text, /Senador Canedo/, `${f} sem o endereço`);
   }
-  assert.match(read("src", "components", "Legal.tsx"), /Texto provisório, em revisão/);
-  assert.match(read("src", "components", "Markdown.tsx"), /className="marker"/);
+  assert.doesNotMatch(read("src", "components", "Legal.tsx"), /Texto provisório/);
   for (const page of ["Termos", "TermosOrganizacao", "Privacidade", "ExcluirConta"]) {
-    assert.match(read("src", "pages", `${page}.tsx`), /<LegalPage /, `${page} sem o aviso de rascunho`);
+    assert.doesNotMatch(read("src", "pages", `${page}.tsx`), /className="marker"/, `${page} ainda tem marcadores`);
   }
   assert.match(read("src", "pages", "Privacidade.tsx"), /Google Analytics/);
 });
