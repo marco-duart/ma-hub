@@ -99,7 +99,6 @@ ICONS = {
     "dita": "dita_mobile/assets/images/icon.png", "mostra-ai": "mostra-ai-mobile/assets/icon.png",
     "mostra-ai-cliente": "mostra-ai-mobile-client/assets/icon.png", "mostra-ai-parceiro": "mostra-ai-mobile-partner/assets/icon.png",
     "rasttro": "rasttro-mobile/assets/images/rasttro-icon.png", "profyla": "profyla_mobile/assets/images/icon.png",
-    "maaxis-core": "maaxis-core-web/brand/maaxis-core-icon-square-1024.png",
 }
 # Arte com margem transparente: corta a margem e centraliza num quadrado antes de reduzir.
 TRIMMED_ICONS = {"maaxis-fiscal": "painel-controle-server/materiais/divulgacao/icones/maaxis-fiscal/maaxis.png"}

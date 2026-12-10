@@ -17,8 +17,8 @@ export const SITE = {
   forja: { handle: "@forjamithril.3d", url: "https://www.instagram.com/forjamithril.3d/" },
   /** Portal "Minha conta Maaxis" (login único, empresas, equipe e plano). O portal abre na tela de entrada, onde há "Entrar" e "Criar conta grátis". */
   account: {
-    /** Ícone do Maaxis Core, o serviço da conta única (mesmo do portal: maaxis-core-web/brand). */
-    icon: "/img/icons/maaxis-core.webp",
+    /** Marca do Maaxis Core, o serviço da conta única: o logo da M.A. Axis (o mesmo do portal). */
+    icon: "/logo.png",
     url: "https://conta.ma-axis.com.br",
     signupUrl: "https://conta.ma-axis.com.br/",
     /** Página do portal para baixar os dados e excluir a conta (passo a passo em /excluir-conta). */
