@@ -126,7 +126,7 @@ function Footer() {
           </div>
         </div>
         <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} {SITE.legalName} · CNPJ {SITE.cnpj}</span>
+          <span>© {new Date().getFullYear()} {SITE.legalName} · CNPJ {SITE.cnpj} · {SITE.address}</span>
           <span>
             Privacidade:{" "}
             {SYSTEMS.map((s, i) => (

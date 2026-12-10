@@ -4,6 +4,7 @@ export const SITE = {
   name: "M.A. Axis",
   legalName: "Maaxis",
   cnpj: "61.580.959/0001-38",
+  address: "Rua SV-4, quadra 4, lote 13, casa 1, Sonho Verde, Senador Canedo/GO, CEP 75260-710",
   email: "maaxis.tech@gmail.com",
   url: "https://www.ma-axis.com.br",
   whatsapp: {
