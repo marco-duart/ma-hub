@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Check } from "lucide-react";
-import { PLANS_NOTE, freeItems, paidItems, planRows } from "@/plans";
+import { Check, Clock } from "lucide-react";
+import { PLANS_NOTE, SETUP_NOTE, SUPPORT_LEVELS, freeItems, paidItems, planRows, type SupportLevel } from "@/plans";
 import { SITE, accountHref, appById, systemByKey, whatsappUrl, type AccountIntent, type SystemKey } from "@/site";
 
 export function PlayIcon() {
@@ -128,11 +128,11 @@ export function AccountLink({ intent, className, children }: { intent: AccountIn
   return <a className={className} href={accountHref(intent)} data-evento={intent}>{children}</a>;
 }
 
-/** Duas colunas: o que vem no gratuito e o que o Suporte Axis libera. Sem `system`, mostra o resumo da Home. O valor do Suporte Axis não é informado: "consulte". */
+/** Três colunas: Gratuito, Suporte Essencial e Suporte Assistido. Sem `system`, mostra o resumo da Home. O valor dos planos de suporte não é informado: "consulte". */
 export function PlanCompare({ system }: { system?: SystemKey }) {
   const rows = planRows(system);
   const name = system ? systemByKey(system).name : null;
-  const ask = whatsappUrl(name ? `Olá! Quero saber mais sobre o Suporte Axis para usar o ${name} no meu negócio.` : "Olá! Quero saber mais sobre o Suporte Axis para o meu negócio.");
+  const [essencial, assistido] = SUPPORT_LEVELS;
   return (
     <>
       <div className="plans">
@@ -142,15 +142,29 @@ export function PlanCompare({ system }: { system?: SystemKey }) {
           <ul className="ticks">{freeItems(rows).map((t) => (<li key={t}>{t}</li>))}</ul>
           <div className="btn-row"><AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis</AccountLink></div>
         </div>
-        <div className="plan plan--pro">
-          <h3>Suporte Axis <span className="chip chip--accent">Para crescer</span></h3>
-          <p className="plan__lead">Libera tudo de uma vez, em todos os apps, e a M.A. Axis ajuda você a colocar o negócio para funcionar.</p>
-          <ul className="ticks">{paidItems(rows).map((t) => (<li key={t}>{t}</li>))}</ul>
-          <p className="plan__price"><Check size={16} aria-hidden="true" /> Valor: consulte, de acordo com o seu negócio.</p>
-          <div className="btn-row"><a className="btn btn--primary" href={ask} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Quero o Suporte Axis</a></div>
-        </div>
+        <SupportPlan level={essencial!} system={name} />
+        <SupportPlan level={assistido!} system={name} highlight />
       </div>
-      <p className="plans__note">{PLANS_NOTE} Fale com a gente: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <div className="plans__unlock">
+        <h3>Nos dois níveis de suporte, {name ? `o ${name} ganha` : "os apps ganham"}</h3>
+        <ul className="ticks">{paidItems(rows).map((t) => (<li key={t}>{t}</li>))}</ul>
+      </div>
+      <p className="plans__note">{SETUP_NOTE} {PLANS_NOTE} Fale com a gente: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     </>
+  );
+}
+
+function SupportPlan({ level, system, highlight = false }: { level: SupportLevel; system: string | null; highlight?: boolean }) {
+  const ask = whatsappUrl(system ? `Olá! Quero saber mais sobre o ${level.name} para usar o ${system} no meu negócio.` : `Olá! Quero saber mais sobre o ${level.name} para o meu negócio.`);
+  return (
+    <div className={`plan plan--pro${highlight ? " plan--top" : ""}`}>
+      <h3>{level.name} <span className="chip chip--accent">{level.badge}</span></h3>
+      <p className="plan__tagline">{level.tagline}</p>
+      <p className="plan__lead">{level.lead}</p>
+      <ul className="ticks">{level.items.map((t) => (<li key={t}>{t}</li>))}</ul>
+      <p className="plan__price"><Clock size={16} aria-hidden="true" /> {level.schedule}</p>
+      <p className="plan__price"><Check size={16} aria-hidden="true" /> Valor: consulte, de acordo com o seu negócio.</p>
+      <div className="btn-row"><a className="btn btn--primary" href={ask} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Quero o {level.name}</a></div>
+    </div>
   );
 }

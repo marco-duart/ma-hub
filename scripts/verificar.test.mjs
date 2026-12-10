@@ -1,5 +1,5 @@
 // Verificações simples do site, sem dependências (rodam com `npm test`, que usa o executor de testes do Node).
-// Conferem: rotas x meta.json x sitemap x App.tsx, dados do portal em site.ts, eventos do analytics, o plano gratuito x Suporte Axis,
+// Conferem: rotas x meta.json x sitemap x App.tsx, dados do portal em site.ts, eventos do analytics, o gratuito x Suporte Essencial x Suporte Assistido,
 // os textos legais finais (sem marcadores, com CNPJ e endereço) e o vocabulário proibido. Se o `dist/` existir (depois de `npm run build`),
 // conferem também o HTML pré-renderizado de cada rota.
 import test from "node:test";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { ROUTES } from "./routes.mjs";
 import { SITE, SYSTEMS, accountHref } from "../src/site.ts";
 import { kindOf } from "../src/analytics.ts";
-import { PLAN_ROWS, freeItems, paidItems, planRows } from "../src/plans.ts";
+import { PLAN_ROWS, SUPPORT_LEVELS, freeItems, paidItems, planRows } from "../src/plans.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (...p) => readFileSync(join(root, ...p), "utf8");
@@ -92,7 +92,7 @@ test("a URL do portal só aparece em site.ts; todo link para ele passa pelo Acco
   assert.match(read("src", "components", "Layout.tsx"), /intent="entrar"/);
 });
 
-test("plano gratuito x Suporte Axis: sem preço inventado e com cobertura por sistema", () => {
+test("gratuito e os dois níveis de suporte: sem preço inventado e com cobertura por sistema", () => {
   for (const r of PLAN_ROWS) {
     assert.ok(r.paid.length > 0, r.key);
     assert.ok(!/R\$|\breais\b|\/mês/i.test(`${r.free ?? ""} ${r.paid}`), `${r.key} parece ter preço`);
@@ -101,7 +101,13 @@ test("plano gratuito x Suporte Axis: sem preço inventado e com cobertura por si
   for (const k of ["dita", "mostra-ai", "profyla"]) {
     assert.ok(freeItems(planRows(k)).length > 0 && paidItems(planRows(k)).length > 0, k);
   }
-  assert.equal(planRows("rasttro").length, 0, "Rasttro não entra no Suporte Axis");
+  assert.equal(planRows("rasttro").length, 0, "Rasttro não entra nos planos de suporte");
+  assert.deepEqual(SUPPORT_LEVELS.map((l) => l.name), ["Suporte Essencial", "Suporte Assistido"]);
+  for (const l of SUPPORT_LEVELS) {
+    assert.ok(l.items.length > 0, l.key);
+    assert.ok(!/R\$|\breais\b|\/mês/i.test([l.lead, l.schedule, ...l.items].join(" ")), `${l.key} parece ter preço`);
+  }
+  assert.equal(SUPPORT_LEVELS[1].items[0], "Tudo do Suporte Essencial", "o Assistido inclui o Essencial");
 });
 
 test("textos legais finais: sem marcadores de rascunho e com os dados do fornecedor", () => {

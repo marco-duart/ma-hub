@@ -1,10 +1,11 @@
-// O que vem no gratuito e o que o Suporte Axis libera, escrito para quem não é de tecnologia.
-// Fonte: maaxis-core-server/project.md §10.2 e db/seeds/001_plans.sql (chaves em `key`, só para conferência).
+// O que vem no gratuito, o que os planos de suporte liberam e o atendimento de cada nível, escrito para quem não é de tecnologia.
+// Fonte das funções: maaxis-core-server/project.md §10.2 e db/seeds/001_plans.sql (chaves em `key`, só para conferência).
 //
-// [DONO] Os números e a divisão entre os planos são PROVISÓRIOS: a matriz ainda é decisão do dono (project.md §22, item 1).
-// Quando ela mudar, é só editar este arquivo: a Home e as páginas dos sistemas se atualizam sozinhas.
+// Três níveis (decisão do dono, 10/12/2026): Gratuito, Suporte Essencial e Suporte Assistido. Os dois pagos são o mesmo plano
+// `suporte-axis` no Core e liberam AS MESMAS funções nos apps; o que muda entre eles é o atendimento (SUPPORT_LEVELS, mesmo texto
+// das peças de Instagram em painel-controle-server/materiais/divulgacao/instagram-suporte).
 // Recebimentos (Pix pelo axis-pay, `dita.payments`, `mostra-ai.payments`, `payments.links`) ficam FORA do site até a Fase 5 estar no ar.
-// O preço do Suporte Axis também é decisão do dono (§22, item 2): o site mostra "consulte" e leva ao WhatsApp. Não invente valor.
+// O preço dos planos de suporte é decisão do dono (§22, item 2): o site mostra "consulte" e leva ao WhatsApp. Não invente valor.
 
 import type { SystemKey } from "./site.ts";
 
@@ -17,7 +18,7 @@ export interface PlanRow {
   home?: boolean;
   /** O que a pessoa tem no gratuito; null quando o gratuito não inclui. */
   free: string | null;
-  /** O que o Suporte Axis libera ou aumenta. */
+  /** O que os planos de suporte (Essencial e Assistido) liberam ou aumentam nos apps. */
   paid: string;
 }
 
@@ -36,8 +37,6 @@ export const PLAN_ROWS: readonly PlanRow[] = [
   { key: "profyla.max_open_processes", apps: ["profyla"], home: true, free: "1 processo seletivo aberto por vez", paid: "Até 10 processos seletivos abertos" },
   { key: "profyla.talent_pool", apps: ["profyla"], free: null, paid: "Buscar candidatos além dos que se inscreveram" },
   { key: "profyla.export", apps: ["profyla"], free: null, paid: "Exportar as candidaturas" },
-  { key: "support.maaxis_access", apps: ["dita", "mostra-ai", "profyla"], home: true, free: null, paid: "A M.A. Axis implanta e ajuda a conectar o seu negócio, dentro da sua conta, com a sua permissão e por tempo limitado" },
-  { key: "support.priority", apps: ["dita", "mostra-ai", "profyla"], home: true, free: null, paid: "Atendimento prioritário pelo WhatsApp" },
 ];
 
 /** Linhas de um sistema (ou o resumo da Home, quando `system` não é informado). */
@@ -48,8 +47,64 @@ export function planRows(system?: SystemKey): readonly PlanRow[] {
 /** Itens da coluna "no gratuito". */
 export const freeItems = (rows: readonly PlanRow[]): string[] => rows.flatMap((r) => (r.free ? [r.free] : []));
 
-/** Itens da coluna "Suporte Axis". */
+/** O que os dois planos de suporte liberam nos apps. */
 export const paidItems = (rows: readonly PlanRow[]): string[] => rows.map((r) => r.paid);
 
-/** Aviso mostrado junto das duas colunas enquanto a matriz não é confirmada pelo dono. */
-export const PLANS_NOTE = "Limites de partida, ainda em ajuste: valem os que aparecerem na sua conta. O valor do Suporte Axis depende do tamanho do seu negócio, é só consultar.";
+export type SupportLevelKey = "essencial" | "assistido";
+
+export interface SupportLevel {
+  key: SupportLevelKey;
+  name: string;
+  badge: string;
+  tagline: string;
+  lead: string;
+  /** O atendimento que o nível inclui. */
+  items: readonly string[];
+  schedule: string;
+}
+
+export const SUPPORT_LEVELS: readonly SupportLevel[] = [
+  {
+    key: "essencial",
+    name: "Suporte Essencial",
+    badge: "Para crescer",
+    tagline: "Deu dúvida? A gente te ajuda.",
+    lead: "Para usar os aplicativos no dia a dia com tranquilidade, sem precisar entender de tecnologia.",
+    items: [
+      "Atendimento pelo WhatsApp",
+      "Orientação no uso dos aplicativos",
+      "Ajuda com catálogos, cardápios, cadastros e registros",
+      "Orientação inicial automática, com atendente humano quando precisar",
+      "Identificação e acompanhamento de problemas",
+    ],
+    schedule: "Atendimento em horário comercial, por ordem de chegada.",
+  },
+  {
+    key: "assistido",
+    name: "Suporte Assistido",
+    badge: "Mais completo",
+    tagline: "Do seu lado, todo dia.",
+    lead: "Acompanhamento mais próximo para quem usa os sistemas todos os dias e não pode ficar parado.",
+    items: [
+      "Tudo do Suporte Essencial",
+      "Atendimento humano prioritário",
+      "Ajustes de configuração feitos por nós, dentro da sua conta e com a sua permissão",
+      "Auxílio em vendas, pedidos e estoque",
+      "Recuperação e reprocessamento de operações, quando tecnicamente possível",
+      "Ajuda para se adaptar aos recursos disponíveis",
+    ],
+    schedule: "Prioridade no atendimento em horário comercial.",
+  },
+];
+
+export const supportLevel = (key: SupportLevelKey): SupportLevel => {
+  const level = SUPPORT_LEVELS.find((l) => l.key === key);
+  if (!level) throw new Error(`Nível de suporte desconhecido: ${key}`);
+  return level;
+};
+
+/** Implantação: vale para os dois níveis e é combinada na contratação. */
+export const SETUP_NOTE = "Nos dois níveis, a implantação (visita, configuração, cadastro dos produtos e treinamento da equipe) é combinada com você na contratação.";
+
+/** Aviso mostrado junto dos planos. */
+export const PLANS_NOTE = "Os limites que valem são sempre os que aparecem na sua conta. O Suporte Essencial e o Suporte Assistido liberam as mesmas funções nos apps: o que muda é o atendimento. O valor depende do tamanho do seu negócio, é só consultar.";

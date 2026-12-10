@@ -35,7 +35,7 @@ Você se compromete a não:
 ## 6. Plano gratuito e Suporte Axis
 
 - A conta é **gratuita**. Cada sistema tem limites no plano gratuito, mostrados no portal e nos aplicativos antes de você atingi-los.
-- O **Suporte Axis** é um serviço **pago e opcional**, contratado à parte. Ele libera funções adicionais nos sistemas e inclui o acompanhamento da nossa equipe. Preço, forma de pagamento, duração, renovação e o que está incluído são informados de forma clara **antes** da contratação, e valem as condições aceitas naquele momento.
+- O **Suporte Axis** é um serviço **pago e opcional**, contratado à parte, oferecido em dois níveis: **Suporte Essencial** e **Suporte Assistido**. Os dois liberam as mesmas funções adicionais nos sistemas; o que muda entre eles é o atendimento da nossa equipe. Preço, forma de pagamento, duração, renovação e o que está incluído são informados de forma clara **antes** da contratação, e valem as condições aceitas naquele momento.
 - Se você contratar o Suporte Axis pela internet, pode **desistir em até 7 dias** contados da contratação, com devolução integral do valor pago, conforme o art. 49 do Código de Defesa do Consumidor.
 - Podemos mudar os limites do plano gratuito com **aviso prévio de 30 dias** no portal ou por e-mail. Mudanças não apagam o que você já cadastrou: o que passar do novo limite fica disponível para consulta e exportação.
 - Quando o Suporte Axis termina, a empresa volta ao plano gratuito: o que ultrapassar os limites fica **somente para leitura**, sem apagar dados.

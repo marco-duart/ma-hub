@@ -31,7 +31,7 @@ Os dados que a empresa cadastra sobre **clientes, candidatos, membros, produtos 
 ## 4. Planos
 
 - A empresa começa no **plano gratuito**, com os limites mostrados no portal e nos aplicativos.
-- O **Suporte Axis** é contratado à parte. Preço, duração, renovação e o que está incluído são informados antes da contratação. Ele libera funções adicionais nos sistemas e inclui o acompanhamento da nossa equipe.
+- O **Suporte Axis** é contratado à parte, em dois níveis: **Suporte Essencial** e **Suporte Assistido**. Os dois liberam as mesmas funções adicionais nos sistemas e diferem no atendimento da nossa equipe. Preço, duração, renovação e o que está incluído são informados antes da contratação.
 - Se o Suporte Axis terminar, a empresa volta ao plano gratuito e o que ultrapassar os limites fica **somente para leitura**, sem apagar dados.
 - Mudanças nos limites do plano gratuito são avisadas com **30 dias** de antecedência.
 
