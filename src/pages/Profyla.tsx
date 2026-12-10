@@ -278,11 +278,11 @@ export function Profyla() {
         </div>
       </section>
 
-      {/* ---------- grátis e Suporte Axis ---------- */}
+      {/* ---------- grátis e planos de suporte ---------- */}
       <section className="section section--alt" id="planos">
         <div className="container">
-          <SectionHead eyebrow="Para quem contrata" title="Comece grátis. Cresça com o Suporte Axis." center>
-            Candidatos usam o Profyla de graça. Quem recruta cria a conta Maaxis, cadastra a empresa e abre o primeiro processo seletivo sem pagar. Para mais vagas ao mesmo tempo, busca de talentos e exportação, vem o Suporte Axis.
+          <SectionHead eyebrow="Para quem contrata" title="Comece grátis. Cresça com a gente do seu lado." center>
+            Candidatos usam o Profyla de graça. Quem recruta cria a conta Maaxis, cadastra a empresa e abre o primeiro processo seletivo sem pagar. Para mais vagas ao mesmo tempo, busca de talentos e exportação, vem o Suporte Essencial ou o Assistido.
           </SectionHead>
           <PlanCompare system="profyla" />
         </div>

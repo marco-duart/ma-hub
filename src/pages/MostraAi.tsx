@@ -225,7 +225,7 @@ export function MostraAi() {
                 <li><strong>Atendido:</strong> o garçom marca e o chamado sai da fila.</li>
                 <li><strong>Comanda digital:</strong> quem lança é o garçom; você acompanha o consumo de cada mesa.</li>
                 <li><strong>Taxa de serviço por garçom:</strong> definida por você, aplicada no total da conta.</li>
-                <li>No gratuito, 2 mesas para conhecer; mesas sem limite e comanda digital vêm com o <strong>Suporte Axis</strong>.</li>
+                <li>No gratuito, 2 mesas para conhecer; mesas sem limite e comanda digital vêm com o <strong>Suporte Essencial</strong> ou o <strong>Assistido</strong>.</li>
               </ul>
             </div>
             <div className="frow__media">
@@ -254,8 +254,8 @@ export function MostraAi() {
       {/* ---------- planos ---------- */}
       <section className="section section--alt" id="planos">
         <div className="container">
-          <SectionHead eyebrow="Planos" title="Comece grátis. Cresça com o Suporte Axis." center>
-            Com a sua conta Maaxis, o MostraAi já tem cardápio, aparência e agenda de serviços de graça. O Suporte Axis libera mesas sem limite, comanda digital e limites maiores, e a M.A. Axis ajuda a colocar a loja no ar.
+          <SectionHead eyebrow="Planos" title="Comece grátis. Cresça com a gente do seu lado." center>
+            Com a sua conta Maaxis, o MostraAi já tem cardápio, aparência e agenda de serviços de graça. Os planos de suporte liberam mesas sem limite, comanda digital e limites maiores, e a M.A. Axis ajuda a colocar a loja no ar.
           </SectionHead>
           <PlanCompare system="mostra-ai" />
         </div>
@@ -306,7 +306,7 @@ export function MostraAi() {
           <SectionHead eyebrow="Perguntas frequentes" title="O que mais perguntam sobre o MostraAi" center />
           <Faq items={[
             { q: "O cliente precisa baixar um app?", a: "Não. O QR Code da loja abre o cardápio direto no navegador do celular. O app MostraAi Cliente é opcional e traz o mapa de lojas, os favoritos e os agendamentos." },
-            { q: "Quanto custa?", a: "Dá para começar de graça, com a sua conta Maaxis: sem taxas e sem complicação. O Suporte Axis libera mesas sem limite, comanda digital e limites maiores de produtos, categorias e locais, e inclui a ajuda da M.A. Axis. O valor depende do seu negócio: é só consultar." },
+            { q: "Quanto custa?", a: "Dá para começar de graça, com a sua conta Maaxis: sem taxas e sem complicação. O Suporte Essencial e o Suporte Assistido liberam mesas sem limite, comanda digital e limites maiores de produtos, categorias e locais, com a ajuda da M.A. Axis. O valor depende do seu negócio: é só consultar." },
             { q: "Preciso criar uma conta nova?", a: "Você cria uma conta Maaxis grátis, que serve para o MostraAi e para os outros apps. Se já tem conta, é só entrar. O que você cadastra aqui, como a sua loja, já aparece nos outros apps." },
             { q: "Como o pedido chega até mim?", a: "O cliente monta o pedido no cardápio e envia direto para o WhatsApp da loja." },
             { q: "Posso ter vários endereços ou vender em feiras?", a: "Pode. Cadastre cada local (loja fixa, feira de sábado, ponto de entrega) e deixe ativo o que vale hoje." },
@@ -322,7 +322,7 @@ export function MostraAi() {
           <Reveal className="cta-band">
             <div>
               <h2>Descubra. Conecte-se. Aproveite.</h2>
-              <p>Crie a sua conta grátis e monte a sua loja, ou fale com a gente para tirar dúvidas e conhecer o Suporte Axis.</p>
+              <p>Crie a sua conta grátis e monte a sua loja, ou fale com a gente para tirar dúvidas e conhecer os planos de suporte.</p>
               <p style={{ marginTop: 12, fontSize: 15 }}>
                 <ShieldCheck size={16} style={{ display: "inline", verticalAlign: "-3px", marginRight: 6 }} />
                 <a href={SYS.privacy} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>Política de privacidade</a> ·{" "}

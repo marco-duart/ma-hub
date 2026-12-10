@@ -310,11 +310,11 @@ export function Dita() {
         </div>
       </section>
 
-      {/* ---------- grátis e Suporte Axis ---------- */}
+      {/* ---------- grátis e planos de suporte ---------- */}
       <section className="section section--alt" id="planos">
         <div className="container">
-          <SectionHead eyebrow="Planos" title="Comece grátis. Cresça com o Suporte Axis." center>
-            Crie a sua conta Maaxis, cadastre o seu negócio e use o Dita de graça, com a sua própria IA. Com o Suporte Axis, o Dita usa a IA da M.A. Axis e ganha as funções de cobrança.
+          <SectionHead eyebrow="Planos" title="Comece grátis. Cresça com a gente do seu lado." center>
+            Crie a sua conta Maaxis, cadastre o seu negócio e use o Dita de graça, com a sua própria IA. Com o Suporte Essencial ou o Assistido, o Dita usa a IA da M.A. Axis e ganha as funções de cobrança.
           </SectionHead>
           <PlanCompare system="dita" />
         </div>
@@ -330,8 +330,8 @@ export function Dita() {
             { q: "O Dita inventa preços ou promessas?", a: "Não. Tudo o que ele diz vem do catálogo, das perguntas de cada produto e das perguntas frequentes que a sua loja cadastrou. O que não está cadastrado, ele passa para você." },
             { q: "Funciona só no celular?", a: "Funciona nos dois: painel completo no computador e app no Android, com o mesmo login. O que você muda em um aparece no outro. Em qualquer outro aparelho, use o painel pelo navegador." },
             { q: "Como começo?", a: <><p>Crie a sua conta Maaxis grátis, cadastre o seu negócio, ative o Dita e conecte o WhatsApp. Se preferir ajuda, a M.A. Axis implanta com você.</p><p>O plano define o limite mensal de mensagens de clientes, e você acompanha o uso no app.</p></> },
-            { q: "Uso a minha própria IA no Dita?", a: "No gratuito, sim: o Dita responde com uma IA que você mesmo conecta. Com o Suporte Axis, ele usa a IA da M.A. Axis, que resolve mais conversas sozinha." },
-            { q: "Preciso pagar para usar?", a: "Não para começar. O gratuito tem limites de produtos, de mensagens por mês e de atendentes. As funções de lembrete, cobrança e contratos, e os limites maiores, vêm com o Suporte Axis." },
+            { q: "Uso a minha própria IA no Dita?", a: "No gratuito, sim: o Dita responde com uma IA que você mesmo conecta. Com o Suporte Essencial ou o Assistido, ele usa a IA da M.A. Axis, que resolve mais conversas sozinha." },
+            { q: "Preciso pagar para usar?", a: "Não para começar. O gratuito tem limites de produtos, de mensagens por mês e de atendentes. As funções de lembrete, cobrança e contratos, e os limites maiores, vêm com o Suporte Essencial ou o Assistido." },
             { q: "Posso testar antes de liberar para os clientes?", a: "Pode. O simulador “Testar como cliente” conversa como um cliente de verdade, sem enviar nada ao WhatsApp e sem gastar o limite do plano." },
           ]} />
         </div>

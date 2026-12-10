@@ -4,7 +4,7 @@ import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
 import { Phone, Marquee } from "@/components/Media";
 import { AccountLink, Faq, InstagramIcon, PlanCompare, SectionHead, WhatsAppIcon } from "@/components/Parts";
-import { APPS, SITE, SYSTEMS, mailto, systemByKey, whatsappUrl } from "@/site";
+import { APPS, FISCAL, SITE, SYSTEMS, mailto, systemByKey, whatsappUrl } from "@/site";
 
 const PRODUCT_COPY: Record<string, { ticks: string[]; shots: [string, string] }> = {
   "mostra-ai": {
@@ -50,22 +50,23 @@ const STRIP = [
 
 const PAINS = [
   { q: "Estou perdendo pedidos no WhatsApp", a: "O Dita responde na hora, monta o pedido e chama você quando precisa.", theme: "dita" },
-  { q: "Não consigo acompanhar meus clientes", a: "Ficha de cada cliente com pedidos, parcelas e conversas, num lugar só.", theme: "dita" },
   { q: "A cobrança vive no caderninho", a: "Parcelas com vencimento, lembrete antes de vencer e cobrança do que atrasou.", theme: "dita" },
   { q: "Meu cardápio e meus preços estão sempre desatualizados", a: "Cardápio ou catálogo no QR Code, que você atualiza pelo celular.", theme: "mostra" },
   { q: "Queria organizar mesas, agenda e atendimento", a: "Mesas com chamada de garçom, comanda digital e agenda de serviços.", theme: "mostra" },
-  { q: "Tenho uma ideia, mas não sei qual tecnologia usar", a: "A gente conversa, e eu indico, adapto ou crio a solução do seu tamanho.", theme: "profyla" },
+  { q: "Sei que preciso me organizar, mas não sei por onde começar", a: "A gente começa pela conversa: entende a sua rotina e encontra o caminho junto com você.", theme: "profyla" },
+  { q: "Já tentei um sistema e travei no meio do caminho", a: "Você não enfrenta a tecnologia sozinho: implantamos, ensinamos e seguimos do seu lado depois.", theme: "rasttro" },
 ];
 
 const CITIES = ["Goiânia", "Aparecida de Goiânia", "Senador Canedo", "Trindade"];
 
 const FAQ = [
-  { q: "Preciso pagar para começar?", a: "Não. Você cria a sua conta grátis, cadastra o seu negócio e já usa o Dita, o MostraAi e o Profyla, cada um com os seus limites. Só paga se quiser crescer com o Suporte Axis." },
-  { q: "O que é o Suporte Axis?", a: "É o acompanhamento da M.A. Axis. Ele libera as funções avançadas em todos os apps de uma vez, aumenta os limites e inclui a ajuda para implantar e conectar o seu negócio, com atendimento prioritário. O valor depende do seu negócio: é só consultar." },
+  { q: "Preciso pagar para começar?", a: "Não. Você cria a sua conta grátis, cadastra o seu negócio e já usa o Dita, o MostraAi e o Profyla, cada um com os seus limites. Só paga se quiser alguém do seu lado, com o Suporte Essencial ou o Suporte Assistido." },
+  { q: "Qual a diferença entre o Suporte Essencial e o Suporte Assistido?", a: "Os dois liberam as mesmas funções em todos os apps e aumentam os limites. O que muda é o atendimento: no Essencial, você tira dúvidas pelo WhatsApp em horário comercial, por ordem de chegada. No Assistido, o atendimento humano é prioritário e a gente ajusta configurações, ajuda em vendas, pedidos e estoque e acompanha o seu dia a dia de perto. O valor depende do seu negócio: é só consultar." },
   { q: "Uma conta serve para todos os apps?", a: "Serve. Você entra no Dita, no MostraAi, no Profyla e no Rasttro com o mesmo e-mail e a mesma senha, e o que você cadastra uma vez (a sua empresa, a sua equipe, os seus produtos) aparece nos apps que usar." },
-  { q: "Uso a minha própria IA no Dita?", a: "No gratuito, sim: o atendente do Dita usa uma IA que você mesmo conecta. No Suporte Axis, ele passa a usar a IA da M.A. Axis, que resolve mais conversas sozinha." },
+  { q: "Uso a minha própria IA no Dita?", a: "No gratuito, sim: o atendente do Dita usa uma IA que você mesmo conecta. Nos planos de suporte, ele passa a usar a IA da M.A. Axis, que resolve mais conversas sozinha." },
   { q: "Preciso entender de tecnologia para contratar?", a: "Não. Você me conta o que quer melhorar no negócio, e eu cuido da parte técnica: escolha da solução, configuração, cadastro e treinamento." },
-  { q: "Quanto custa?", a: "Começar é grátis, com limites. O Suporte Axis, para crescer, tem valor combinado de acordo com o seu negócio. Personalizações e soluções sob medida recebem um orçamento antes, sem compromisso." },
+  { q: "Quanto custa?", a: "Começar é grátis, com limites. O Suporte Essencial e o Suporte Assistido têm valor combinado de acordo com o seu negócio. Personalizações e soluções sob medida recebem um orçamento antes, sem compromisso." },
+  { q: "Vocês emitem nota fiscal pelos apps?", a: "Está chegando. O Maaxis Fiscal vai emitir NFC-e, NF-e e NFS-e direto do Dita e do MostraAi. Se isso é importante para você, fale com a gente: estamos escolhendo os primeiros negócios para começar." },
   { q: "O que está incluído no acompanhamento?", a: "Na contratação combinamos o que entra: configuração inicial, cadastro dos produtos, treinamento e suporte pelo WhatsApp. Ajustes maiores e desenvolvimento sob medida são orçados à parte, sem surpresa." },
   { q: "Vocês atendem a minha cidade?", a: "Atendo presencialmente em Goiânia, Aparecida de Goiânia, Senador Canedo e Trindade. Os sistemas funcionam pela internet, no celular e no computador." },
   { q: "Meu comércio é pequeno. Vale a pena?", a: "Vale. As soluções foram feitas para o pequeno negócio: começam simples, com o que você mais precisa, e crescem junto com você." },
@@ -89,13 +90,13 @@ export function Home() {
           <div>
             <span className="eyebrow">Goiânia, Aparecida, Senador Canedo e Trindade</span>
             <h1 className="hero-title" style={{ marginTop: 22 }}>
-              Tecnologia e acompanhamento para <span className="grad-text">organizar o seu negócio</span>
+              Você cuida do seu negócio. <span className="grad-text">A gente cuida da tecnologia.</span>
             </h1>
             <p className="hero-words hero-words--tagline" aria-hidden="true">
               <span className="w1">Mostre.</span> <span className="w2">Atenda.</span> <span className="w3">Contrate.</span> <span className="w4">Organize.</span>
             </p>
             <p className="hero__sub">
-              A Maaxis ajuda pequenos comércios a organizar pedidos, clientes, vendas e atendimento com sistemas do tamanho do negócio. Comece grátis com uma conta só e, quando quiser crescer, conte com o Suporte Axis: implantação e ajuda de perto, sem precisar entender de tecnologia.
+              A M.A. Axis não começa pelo software: começa pela conversa. Entendemos a sua rotina, escolhemos com você as ferramentas certas para organizar pedidos, clientes, vendas e atendimento, implantamos e seguimos do seu lado. Comece grátis e, quando quiser alguém por perto, conte com o nosso suporte.
             </p>
             <div className="btn-row">
               <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
@@ -104,7 +105,7 @@ export function Home() {
             <div className="chips hero__meta">
               <a className="chip chip--accent" href="#gratis">Grátis para começar</a>
               <a className="chip chip--accent" href="#conectado">Tudo conectado</a>
-              <span className="chip">Implantação e suporte de perto</span>
+              <a className="chip chip--accent" href="#como-ajudamos">Implantação e suporte de perto</a>
             </div>
           </div>
           <div className="fan" aria-label="Telas dos quatro sistemas">
@@ -136,8 +137,8 @@ export function Home() {
       {/* ---------- sistemas ---------- */}
       <section className="section" id="sistemas">
         <div className="container">
-          <SectionHead eyebrow="Soluções prontas" title={<>Ferramentas próprias, <span className="grad-text">prontas para começar</span></>}>
-            Os sistemas da Maaxis são a base: eu escolho com você o que faz sentido, adapto e implanto. Cada um tem página própria, com o que faz, as telas reais e como começar.
+          <SectionHead eyebrow="As ferramentas" title={<>Ferramentas próprias, <span className="grad-text">a serviço do seu negócio</span></>}>
+            Os sistemas são o meio, não o fim: escolhemos com você o que faz sentido, adaptamos e implantamos. Cada um tem página própria, com o que faz, as telas reais e como começar.
           </SectionHead>
           <div className="grid-2">
             {SYSTEMS.map((s, i) => {
@@ -167,14 +168,23 @@ export function Home() {
               );
             })}
           </div>
+          <Reveal className="soon" data-theme="mostra">
+            <img src={FISCAL.icon} alt="" width={64} height={64} loading="lazy" />
+            <div>
+              <span className="chip chip--accent">Em breve</span>
+              <h3>{FISCAL.name}</h3>
+              <p>{FISCAL.oneLiner}</p>
+            </div>
+            <a className="btn btn--ghost btn--sm" href={whatsappUrl("Olá! Quero saber quando o Maaxis Fiscal (nota fiscal pelos apps) chegar.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Quero ser avisado</a>
+          </Reveal>
         </div>
       </section>
 
-      {/* ---------- grátis para começar, Suporte Axis para crescer ---------- */}
+      {/* ---------- grátis para começar, suporte para crescer ---------- */}
       <section className="section section--alt" id="gratis">
         <div className="container">
-          <SectionHead eyebrow="Como começar" title={<>Grátis para começar, <span className="grad-text">Suporte Axis para crescer</span></>} center>
-            Crie a sua conta e use os apps de graça, com limites. Quando o negócio pedir mais, o Suporte Axis libera tudo de uma vez e a M.A. Axis ajuda você a colocar para funcionar.
+          <SectionHead eyebrow="Como começar" title={<>Grátis para começar, <span className="grad-text">suporte para crescer</span></>} center>
+            Crie a sua conta e use os apps de graça, com limites. Quando o negócio pedir mais, escolha o nível de acompanhamento: os dois liberam tudo nos apps, e a diferença é o quanto a gente fica perto de você.
           </SectionHead>
           <PlanCompare />
         </div>
@@ -195,14 +205,15 @@ export function Home() {
               </div>
             </div>
             <Reveal className="linked__art" delay={100}>
-              <svg viewBox="0 0 460 340" role="img" aria-label="Os apps Dita, MostraAi, Profyla e Rasttro ligados a uma conta Maaxis só">
+              <svg viewBox="0 0 460 340" role="img" aria-label="Os apps Dita, MostraAi, Profyla e Rasttro ligados a uma conta Maaxis só, o Maaxis Core">
                 <defs>
                   {LINKED.map((a, i) => (<clipPath key={a.src} id={`lk-${i}`}><rect x={a.x} y={a.y} width="76" height="76" rx="18" /></clipPath>))}
                 </defs>
                 {LINKED.map((a) => (<line key={a.src} className="linked__line" x1="230" y1="160" x2={a.x + 38} y2={a.y + 38} />))}
                 {LINKED.map((a, i) => (<image key={a.src} href={a.src} x={a.x} y={a.y} width="76" height="76" clipPath={`url(#lk-${i})`} />))}
-                <circle cx="230" cy="160" r="58" fill="var(--surface)" stroke="currentColor" strokeWidth="2" />
-                <image href="/logo.png" x="200" y="130" width="60" height="60" />
+                <defs><clipPath id="lk-core"><rect x="186" y="116" width="88" height="88" rx="22" /></clipPath></defs>
+                <rect x="182" y="112" width="96" height="96" rx="26" fill="var(--surface)" stroke="currentColor" strokeWidth="2" />
+                <image href={SITE.account.icon} x="186" y="116" width="88" height="88" clipPath="url(#lk-core)" />
                 <text x="230" y="250" textAnchor="middle" fill="var(--muted)" fontSize="16" fontWeight="600">Sua conta Maaxis</text>
               </svg>
             </Reveal>
@@ -249,8 +260,8 @@ export function Home() {
       {/* ---------- como ajudamos: diagnóstico, escolha, implantação, acompanhamento ---------- */}
       <section className="section" id="como-ajudamos">
         <div className="container">
-          <SectionHead eyebrow="Suporte Axis" title={<>Não é só um sistema. <span className="grad-text">É alguém do seu lado.</span></>}>
-            Sistema barato que ninguém consegue usar não resolve nada. Por isso o Suporte Axis inclui a implantação e o acompanhamento: a ajuda de quem conhece o seu negócio.
+          <SectionHead eyebrow="Como trabalhamos" title={<>Não é só um sistema. <span className="grad-text">É alguém do seu lado.</span></>}>
+            Sistema que ninguém consegue usar não resolve nada. O nosso trabalho é fazer a tecnologia funcionar na sua rotina: da primeira conversa ao acompanhamento do dia a dia.
           </SectionHead>
           <div className="steps">
             <Reveal className="step"><h3>Entendo o seu negócio</h3><p>Vou até o seu comércio ou conversamos pelo WhatsApp. Você conta a rotina, e eu vejo onde o tempo e o dinheiro escapam.</p></Reveal>
@@ -397,7 +408,7 @@ export function Home() {
           <Reveal className="cta-band">
             <div>
               <h2>Vamos começar o seu negócio por aqui?</h2>
-              <p>Crie a conta grátis e comece sozinho, ou conte o que você faz e a gente mostra qual sistema ajuda mais. Dúvidas, Suporte Axis e demonstração: é só chamar.</p>
+              <p>Crie a conta grátis e comece sozinho, ou conte como funciona o seu negócio e a gente mostra o caminho. Dúvidas, suporte e demonstração: é só chamar.</p>
             </div>
             <div className="cta-band__actions">
               <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>

@@ -41,7 +41,7 @@ export function Contato() {
             </div>
           </Reveal>
           <SectionHead eyebrow="Como começar" title="Comece grátis, do seu jeito">
-            Uma conta Maaxis serve para todos os apps: criar a conta, cadastrar o seu negócio e usar. Se quiser ajuda para implantar, a M.A. Axis faz com você (Suporte Axis).
+            Uma conta Maaxis serve para todos os apps: criar a conta, cadastrar o seu negócio e usar. Se quiser alguém do seu lado, a M.A. Axis implanta com você e acompanha pelo Suporte Essencial ou pelo Suporte Assistido.
           </SectionHead>
           <div className="contact-grid">
             {SYSTEMS.map((s, i) => {

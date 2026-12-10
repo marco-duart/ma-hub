@@ -1,17 +1,17 @@
 {
   "/": {
-    "title": "Sistemas de gestão para pequenos negócios em Goiânia | M.A. Axis",
-    "description": "Organize pedidos, clientes, vendas e atendimento do seu comércio com sistemas prontos ou sob medida, com implantação e suporte de perto em Goiânia, Aparecida, Senador Canedo e Trindade.",
+    "title": "Tecnologia e acompanhamento para pequenos negócios em Goiânia | M.A. Axis",
+    "description": "Você cuida do seu negócio, a gente cuida da tecnologia: conversa, escolha das ferramentas, implantação e suporte de perto para organizar pedidos, clientes, vendas e atendimento em Goiânia, Aparecida, Senador Canedo e Trindade.",
     "image": "/img/og/home.jpg"
   },
   "/dita": {
     "title": "Dita: atendimento no WhatsApp com IA, grátis para começar | M.A. Axis",
-    "description": "O Dita atende seus clientes no WhatsApp com o seu catálogo, monta o pedido e acompanha a cobrança. Crie a conta grátis e comece; com o Suporte Axis, implantação e ajuda de perto em Goiânia e região.",
+    "description": "O Dita atende seus clientes no WhatsApp com o seu catálogo, monta o pedido e acompanha a cobrança. Crie a conta grátis e comece; com o Suporte Essencial ou o Assistido, implantação e ajuda de perto em Goiânia e região.",
     "image": "/img/og/dita.jpg"
   },
   "/mostra-ai": {
     "title": "MostraAi: cardápio e agenda no QR Code, grátis para começar | M.A. Axis",
-    "description": "Cardápio, catálogo ou agenda de serviços no QR Code, com mesas, chamada de garçom e comanda digital. Crie a conta grátis para começar; com o Suporte Axis, ajuda na implantação em Goiânia e região.",
+    "description": "Cardápio, catálogo ou agenda de serviços no QR Code, com mesas, chamada de garçom e comanda digital. Crie a conta grátis para começar; com os planos de suporte, ajuda na implantação em Goiânia e região.",
     "image": "/img/og/mostra-ai.jpg"
   },
   "/rasttro": {
@@ -30,23 +30,23 @@
     "image": "/img/og/home.jpg"
   },
   "/contato": {
-    "title": "Fale com a M.A. Axis: conta grátis e Suporte Axis | Goiânia e região",
-    "description": "Crie a conta grátis ou fale pelo WhatsApp para agendar uma conversa ou visita no seu comércio em Goiânia, Aparecida de Goiânia, Senador Canedo ou Trindade. Suporte Axis, implantação e orçamento sem compromisso.",
+    "title": "Fale com a M.A. Axis: conta grátis, implantação e suporte | Goiânia e região",
+    "description": "Crie a conta grátis ou fale pelo WhatsApp para agendar uma conversa ou visita no seu comércio em Goiânia, Aparecida de Goiânia, Senador Canedo ou Trindade. Suporte Essencial, Suporte Assistido, implantação e orçamento sem compromisso.",
     "image": "/img/og/home.jpg"
   },
   "/privacidade": {
     "title": "Política de Privacidade da conta e deste site | M.A. Axis",
-    "description": "Como a M.A. Axis trata os dados da sua conta, e como este site mede a audiência com o Google Analytics, sem anúncios e sem formulários. Texto provisório, em revisão.",
+    "description": "Como a M.A. Axis trata os dados da sua conta, e como este site mede a audiência com o Google Analytics, sem anúncios e sem formulários.",
     "image": "/img/og/home.jpg"
   },
   "/termos": {
     "title": "Termos de Uso da Conta Maaxis | M.A. Axis",
-    "description": "As regras para usar a sua conta Maaxis, que entra no Dita, no MostraAi, no Profyla e no Rasttro, com o plano gratuito e o Suporte Axis. Texto provisório, em revisão.",
+    "description": "As regras para usar a sua conta Maaxis, que entra no Dita, no MostraAi, no Profyla e no Rasttro, com o plano gratuito e os planos de suporte.",
     "image": "/img/og/home.jpg"
   },
   "/termos-organizacao": {
     "title": "Termos de Uso da Empresa na conta Maaxis | M.A. Axis",
-    "description": "As regras para a empresa que você cadastra na conta Maaxis: responsabilidades do dono, dados dos seus clientes, planos e acesso da equipe da M.A. Axis. Texto provisório, em revisão.",
+    "description": "As regras para a empresa que você cadastra na conta Maaxis: responsabilidades do dono, dados dos seus clientes, planos e acesso da equipe da M.A. Axis.",
     "image": "/img/og/home.jpg"
   },
   "/excluir-conta": {

@@ -322,7 +322,7 @@ export function Rasttro() {
           <Faq items={[
             { q: "Como entro no app?", a: "Entre com a sua conta Maaxis: o mesmo e-mail e a mesma senha dos outros apps. Se ainda não tem, crie uma grátis. Pelo convite que a diretoria mandou, o link abre uma página com o nome do clube e a regional." },
             { q: "Preciso de uma conta Maaxis?", a: "Sim, e ela é grátis. É o mesmo login de todos os apps da M.A. Axis, então quem já usa o Dita, o MostraAi ou o Profyla entra no Rasttro com a conta que já tem." },
-            { q: "O Rasttro faz parte do Suporte Axis?", a: "Não. O Rasttro continua independente, com a assinatura do próprio clube. O Suporte Axis é para os negócios que usam o Dita, o MostraAi e o Profyla." },
+            { q: "O Rasttro entra no Suporte Essencial ou no Assistido?", a: "Não. O Rasttro continua independente, com a assinatura do próprio clube. Os planos de suporte são para os negócios que usam o Dita, o MostraAi e o Profyla." },
             { q: "Quem cria o clube?", a: "A diretoria, pelo painel no computador. Quem cria vira o Presidente e depois convida os demais membros." },
             { q: "O app cobra a mensalidade?", a: "Não. O app mostra o que está pendente e a chave PIX do clube. O pagamento é feito fora do app e a diretoria registra na tesouraria." },
             { q: "Os meus dados ficam à vista de todo mundo?", a: "Não. Dados privados só aparecem para você e para quem tem, no clube, a permissão “Ver dados pessoais”. A ficha de emergência segue a mesma regra." },
