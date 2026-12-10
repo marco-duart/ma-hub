@@ -17,11 +17,20 @@ export const SITE = {
   forja: { handle: "@forjamithril.3d", url: "https://www.instagram.com/forjamithril.3d/" },
   /** Portal "Minha conta Maaxis" (login único, empresas, equipe e plano). O portal abre na tela de entrada, onde há "Entrar" e "Criar conta grátis". */
   account: {
+    /** Ícone do Maaxis Core, o serviço da conta única (mesmo do portal: maaxis-core-web/brand). */
+    icon: "/img/icons/maaxis-core.webp",
     url: "https://conta.ma-axis.com.br",
     signupUrl: "https://conta.ma-axis.com.br/",
     /** Página do portal para baixar os dados e excluir a conta (passo a passo em /excluir-conta). */
     privacyUrl: "https://conta.ma-axis.com.br/privacidade",
   },
+} as const;
+
+/** Maaxis Fiscal: notas fiscais pelos apps. Ainda em construção (maaxis-fiscal/project.md): o site só anuncia "em breve". */
+export const FISCAL = {
+  name: "Maaxis Fiscal",
+  icon: "/img/icons/maaxis-fiscal.webp",
+  oneLiner: "Notas fiscais emitidas direto do Dita e do MostraAi: NFC-e no balcão, NF-e na venda com entrega e NFS-e para serviços.",
 } as const;
 
 export const mailto = (subject: string): string =>

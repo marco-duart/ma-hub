@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
 import { Phone } from "@/components/Media";
-import { SectionHead, StoreButton } from "@/components/Parts";
-import { APPS, systemByKey } from "@/site";
+import { AccountLink, SectionHead, StoreButton, WhatsAppIcon } from "@/components/Parts";
+import { APPS, FISCAL, SITE, systemByKey, whatsappUrl } from "@/site";
 
 const SHOTS: Record<string, [string, string, string]> = {
   dita: ["/img/dita/m-conversas.webp", "/img/dita/m-pedidos.webp", "/img/dita/m-cliente.webp"],
@@ -69,6 +69,24 @@ export function Apps() {
           <SectionHead eyebrow="Sem app" title="Também funciona no navegador">
             Cada sistema tem painel na web com o mesmo login: dita.app.br, mostraai.app.br, rasttro.app.br e profyla.app.br.
           </SectionHead>
+          <Reveal className="soon">
+            <img src={SITE.account.icon} alt="" width={64} height={64} loading="lazy" />
+            <div>
+              <span className="chip chip--accent">Uma conta para tudo</span>
+              <h3>Minha conta Maaxis</h3>
+              <p>O mesmo e-mail e a mesma senha em todos os apps. No portal da conta você cuida do seu negócio, da sua equipe e do seu plano.</p>
+            </div>
+            <AccountLink intent="entrar" className="btn btn--ghost btn--sm">Abrir a minha conta</AccountLink>
+          </Reveal>
+          <Reveal className="soon">
+            <img src={FISCAL.icon} alt="" width={64} height={64} loading="lazy" />
+            <div>
+              <span className="chip chip--accent">Em breve</span>
+              <h3>{FISCAL.name}</h3>
+              <p>{FISCAL.oneLiner}</p>
+            </div>
+            <a className="btn btn--ghost btn--sm" href={whatsappUrl("Olá! Quero saber quando o Maaxis Fiscal (nota fiscal pelos apps) chegar.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Quero ser avisado</a>
+          </Reveal>
         </div>
       </section>
     </main>

@@ -99,8 +99,20 @@ ICONS = {
     "dita": "dita_mobile/assets/images/icon.png", "mostra-ai": "mostra-ai-mobile/assets/icon.png",
     "mostra-ai-cliente": "mostra-ai-mobile-client/assets/icon.png", "mostra-ai-parceiro": "mostra-ai-mobile-partner/assets/icon.png",
     "rasttro": "rasttro-mobile/assets/images/rasttro-icon.png", "profyla": "profyla_mobile/assets/images/icon.png",
+    "maaxis-core": "maaxis-core-web/brand/maaxis-core-icon-square-1024.png",
 }
+# Arte com margem transparente: corta a margem e centraliza num quadrado antes de reduzir.
+TRIMMED_ICONS = {"maaxis-fiscal": "painel-controle-server/materiais/divulgacao/icones/maaxis-fiscal/maaxis.png"}
+VISIBLE_ALPHA = 8
 SLOGANS = {"dita": "Dita", "mostra-ai": "MostraAi", "rasttro": "Rasttro", "profyla": "Profyla"}
+
+
+def trimmed_square(im: Image.Image) -> Image.Image:
+    im = im.crop(im.getchannel("A").point(lambda a: 255 if a > VISIBLE_ALPHA else 0).getbbox())
+    side = max(im.size)
+    square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    square.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+    return square
 
 
 def og_from_slogan(src: Path, dest: Path) -> None:
@@ -175,6 +187,8 @@ def main() -> None:
     for key, repo in ICONS.items():
         im = Image.open(ROOT / repo).convert("RGBA").resize((256, 256), Image.LANCZOS)
         save(im, OUT / "icons" / f"{key}.webp", 90)
+    for key, repo in TRIMMED_ICONS.items():
+        save(trimmed_square(Image.open(ROOT / repo).convert("RGBA")).resize((256, 256), Image.LANCZOS), OUT / "icons" / f"{key}.webp", 88)
 
     print("== banners de slogan e imagens de compartilhamento")
     for key, name in SLOGANS.items():
