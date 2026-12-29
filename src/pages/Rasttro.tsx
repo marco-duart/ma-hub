@@ -2,7 +2,7 @@ import { ArrowRight, Banknote, CalendarDays, Contact, IdCard, Megaphone, Moon, R
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
 import { Browser, Phone, PhoneStrip } from "@/components/Media";
-import { AccountLink, Faq, InstagramIcon, SectionHead, StoreButton, Tabs, WhatsAppIcon } from "@/components/Parts";
+import { AccountLink, Faq, InstagramIcon, PlanCompare, SectionHead, StoreButton, Tabs, WhatsAppIcon } from "@/components/Parts";
 import type { Shot } from "@/components/Lightbox";
 import { SITE, systemByKey, whatsappUrl } from "@/site";
 
@@ -67,7 +67,7 @@ export function Rasttro() {
               <StoreButton app="rasttro" />
             </div>
             <div className="chips hero__meta">
-              <span className="chip chip--accent">Juntos na estrada. Sempre.</span><span className="chip">Entre com a sua conta Maaxis</span><span className="chip">Membros ilimitados</span><span className="chip">Escuro ou claro</span>
+              <span className="chip chip--accent">Juntos na estrada. Sempre.</span><span className="chip">Entre com a sua conta Maaxis</span><span className="chip">Grátis para começar</span><span className="chip">Escuro ou claro</span>
             </div>
           </div>
           <div className="duo">
@@ -169,7 +169,7 @@ export function Rasttro() {
         <div className="container">
           <Reveal className="frow">
             <div className="frow__text">
-              <span className="eyebrow"><Route size={15} /> Estrada</span>
+              <span className="eyebrow"><Route size={15} /> Estrada · Exclusivo dos planos de suporte</span>
               <h3>Comboio sem ninguém para trás</h3>
               <p>Um comboio pode ser ligado a um evento ou ser só um rolê. No dia, o capitão acompanha tudo pelo app.</p>
               <ul className="ticks">
@@ -216,7 +216,7 @@ export function Rasttro() {
         <div className="container">
           <Reveal className="frow">
             <div className="frow__text">
-              <span className="eyebrow"><Banknote size={15} /> Dinheiro</span>
+              <span className="eyebrow"><Banknote size={15} /> Dinheiro · Exclusivo dos planos de suporte</span>
               <h3>A tesouraria sem cobrar um por um</h3>
               <p>A tesouraria cria a regra de mensalidade, e o Rasttro avisa o membro no celular e por e-mail.</p>
               <ul className="ticks">
@@ -292,18 +292,28 @@ export function Rasttro() {
           <div className="steps">
             <Reveal className="step"><h3>Crie o motoclube</h3><p>No painel, a diretoria cria o clube. Quem cria vira o Presidente, e o clube já nasce com cargos, estágios e categorias.</p></Reveal>
             <Reveal className="step" delay={80}><h3>Convide a galera</h3><p>Em Convites, gere um link. A pessoa abre, cria a conta e já entra no clube, na regional certa.</p></Reveal>
-            <Reveal className="step" delay={160}><h3>Configure o clube</h3><p>Defina cargos, mensalidades, a chave PIX e a identidade do clube. Crie as primeiras reuniões e eventos.</p></Reveal>
+            <Reveal className="step" delay={160}><h3>Configure o clube</h3><p>Defina os cargos e a identidade do clube e, com um plano de suporte, as mensalidades e a chave PIX. Crie as primeiras reuniões e eventos.</p></Reveal>
             <Reveal className="step" delay={240}><h3>Todo mundo no app</h3><p>Cada integrante baixa o app, confirma presença, vê a carteirinha e acompanha a mensalidade.</p></Reveal>
           </div>
           <div className="note" style={{ marginTop: 32, maxWidth: 780, marginInline: "auto" }}>
             <Moon size={20} />
-            <p>O Rasttro abre no tema <strong>escuro</strong>, com opção de tema <strong>claro</strong>, no painel e no app. A conta nova começa com um <strong>período de teste de 60 dias</strong>.</p>
+            <p>O Rasttro abre no tema <strong>escuro</strong>, com opção de tema <strong>claro</strong>, no painel e no app. O clube nasce <strong>gratuito</strong>, sem prazo para acabar.</p>
           </div>
         </div>
       </section>
 
+      {/* ---------- grátis e planos de suporte ---------- */}
+      <section className="section section--alt" id="planos">
+        <div className="container">
+          <SectionHead eyebrow="Planos" title="Comece grátis. Cresça com a gente do seu lado." center>
+            O clube nasce gratuito e fica assim pelo tempo que quiser, com até 20 integrantes, reuniões, eventos, comunicados, check-in e carteirinha. O financeiro, os comboios, as regionais e o clube sem limite de integrantes vêm com o Suporte Essencial ou o Assistido.
+          </SectionHead>
+          <PlanCompare system="rasttro" />
+        </div>
+      </section>
+
       {/* ---------- galeria ---------- */}
-      <section className="section section--alt">
+      <section className="section">
         <div className="container">
           <SectionHead eyebrow="Galeria" title="Cada tela do app e do painel" />
           <h3 style={{ fontSize: 24, marginBottom: 6 }}>No celular</h3>
@@ -316,29 +326,31 @@ export function Rasttro() {
       </section>
 
       {/* ---------- perguntas ---------- */}
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
           <SectionHead eyebrow="Perguntas frequentes" title="O que mais perguntam sobre o Rasttro" center />
           <Faq items={[
             { q: "Como entro no app?", a: "Entre com a sua conta Maaxis: o mesmo e-mail e a mesma senha dos outros apps. Se ainda não tem, crie uma grátis. Pelo convite que a diretoria mandou, o link abre uma página com o nome do clube e a regional." },
             { q: "Preciso de uma conta Maaxis?", a: "Sim, e ela é grátis. É o mesmo login de todos os apps da M.A. Axis, então quem já usa o Dita, o MostraAi ou o Profyla entra no Rasttro com a conta que já tem." },
-            { q: "O Rasttro entra no Suporte Essencial ou no Assistido?", a: "Não. O Rasttro continua independente, com a assinatura do próprio clube. Os planos de suporte são para os negócios que usam o Dita, o MostraAi e o Profyla." },
+            { q: "O Rasttro é gratuito?", a: "Sim, com limites. No gratuito, o clube tem até 20 integrantes, com reuniões, eventos, comunicados, check-in e carteirinha. O financeiro, os comboios e as regionais são exclusivos do Suporte Essencial e do Suporte Assistido." },
+            { q: "O Suporte Essencial e o Assistido valem para o Rasttro?", a: "Valem. São os mesmos planos dos outros apps: o clube fica sem limite de integrantes, usa as funções exclusivas e as novidades que só saem para quem tem suporte. O que muda entre os dois é o atendimento." },
+            { q: "E se o clube deixar o plano de suporte?", a: "Ele volta ao gratuito e nada é apagado. O financeiro, os comboios e as regionais ficam para consulta, e ninguém sai do clube; só não dá para incluir mais gente acima do limite." },
             { q: "Quem cria o clube?", a: "A diretoria, pelo painel no computador. Quem cria vira o Presidente e depois convida os demais membros." },
             { q: "O app cobra a mensalidade?", a: "Não. O app mostra o que está pendente e a chave PIX do clube. O pagamento é feito fora do app e a diretoria registra na tesouraria." },
             { q: "Os meus dados ficam à vista de todo mundo?", a: "Não. Dados privados só aparecem para você e para quem tem, no clube, a permissão “Ver dados pessoais”. A ficha de emergência segue a mesma regra." },
-            { q: "Tem limite de membros?", a: "Não. O plano tem todos os módulos e não limita a quantidade de membros." },
+            { q: "Tem limite de membros?", a: "No gratuito, até 20 integrantes ativos. Com o Suporte Essencial ou o Assistido, não há limite." },
             { q: "Funciona em iPhone?", a: "O app está no Google Play (Android). No iPhone, o painel funciona pelo navegador." },
           ]} />
         </div>
       </section>
 
       {/* ---------- CTA ---------- */}
-      <section className="section" id="comece" style={{ paddingTop: 0 }}>
+      <section className="section" id="comece">
         <div className="container">
           <Reveal className="cta-band">
             <div>
               <h2>Juntos na estrada. Sempre.</h2>
-              <p>Quer organizar o seu motoclube no Rasttro? Crie a sua conta Maaxis grátis e cadastre o clube para começar o período de teste, ou chame a gente para conhecer o painel.</p>
+              <p>Quer organizar o seu motoclube no Rasttro? Crie a sua conta Maaxis grátis e cadastre o clube sem pagar nada, ou chame a gente para conhecer o painel.</p>
             </div>
             <div className="cta-band__actions">
               <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>

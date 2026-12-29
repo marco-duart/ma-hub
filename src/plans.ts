@@ -7,7 +7,9 @@
 // Recebimentos (Pix pelo axis-pay, `dita.payments`, `mostra-ai.payments`, `payments.links`) ficam FORA do site até a Fase 5 estar no ar.
 // Preços (decisão do dono, 23/12/2026, PROVISÓRIOS: podem mudar antes do lançamento): só o mensal é anunciado, em `price`. São os mesmos
 // valores do seed de planos do painel (painel-controle-server/db/seeds/001_catalog.sql). Não invente outro valor (o anual não foi definido).
-// Atendimento presencial (mesma decisão): só nas cidades de ON_SITE_CITIES; nas demais, remoto.
+// Rasttro (decisão do dono, 29/12/2026): entra nos mesmos planos; o clube é uma empresa da conta Maaxis, nasce gratuito e não tem mais
+// período de teste nem assinatura própria. Toda função nova nasce exclusiva dos planos de suporte.
+// Atendimento presencial (mesma decisão de 23/12): só nas cidades de ON_SITE_CITIES; nas demais, remoto.
 
 import type { SystemKey } from "./site.ts";
 
@@ -20,8 +22,8 @@ export interface PlanRow {
   home?: boolean;
   /** O que a pessoa tem no gratuito; null quando o gratuito não inclui. */
   free: string | null;
-  /** O que os planos de suporte (Essencial e Assistido) liberam ou aumentam nos apps. */
-  paid: string;
+  /** O que os planos de suporte (Essencial e Assistido) liberam ou aumentam nos apps; null quando já vem inteiro no gratuito. */
+  paid: string | null;
 }
 
 export const PLAN_ROWS: readonly PlanRow[] = [
@@ -39,6 +41,11 @@ export const PLAN_ROWS: readonly PlanRow[] = [
   { key: "profyla.max_open_processes", apps: ["profyla"], home: true, free: "1 processo seletivo aberto por vez", paid: "Até 10 processos seletivos abertos" },
   { key: "profyla.talent_pool", apps: ["profyla"], free: null, paid: "Buscar candidatos além dos que se inscreveram" },
   { key: "profyla.export", apps: ["profyla"], free: null, paid: "Exportar as candidaturas" },
+  { key: "rasttro.max_members", apps: ["rasttro"], home: true, free: "Até 20 integrantes no motoclube", paid: "Integrantes sem limite no motoclube" },
+  { key: "rasttro", apps: ["rasttro"], free: "Cargos, prospects, reuniões com ata, eventos, comunicados, check-in e carteirinha digital", paid: null },
+  { key: "rasttro.finance", apps: ["rasttro"], free: null, paid: "Financeiro do clube: mensalidades, lembretes automáticos e caixa por categoria" },
+  { key: "rasttro.convoys", apps: ["rasttro"], free: null, paid: "Comboios com rota, paradas, papéis e ficha de emergência" },
+  { key: "rasttro.chapters", apps: ["rasttro"], free: null, paid: "Regionais do clube" },
 ];
 
 /** Linhas de um sistema (ou o resumo da Home, quando `system` não é informado). */
@@ -50,7 +57,7 @@ export function planRows(system?: SystemKey): readonly PlanRow[] {
 export const freeItems = (rows: readonly PlanRow[]): string[] => rows.flatMap((r) => (r.free ? [r.free] : []));
 
 /** O que os dois planos de suporte liberam nos apps. */
-export const paidItems = (rows: readonly PlanRow[]): string[] => rows.map((r) => r.paid);
+export const paidItems = (rows: readonly PlanRow[]): string[] => rows.flatMap((r) => (r.paid ? [r.paid] : []));
 
 export type SupportLevelKey = "essencial" | "assistido";
 
@@ -117,4 +124,4 @@ export const supportLevel = (key: SupportLevelKey): SupportLevel => {
 export const SETUP_NOTE = `Nos dois níveis, a implantação (configuração, cadastro dos produtos e treinamento da equipe) é combinada com você na contratação: com visita em ${ON_SITE_CITIES}; nas demais cidades, a distância.`;
 
 /** Aviso mostrado junto dos planos. */
-export const PLANS_NOTE = "Os limites que valem são sempre os que aparecem na sua conta. O Suporte Essencial e o Suporte Assistido liberam as mesmas funções nos apps: o que muda é o atendimento. Os valores são mensais e podem mudar; vale o informado antes da contratação.";
+export const PLANS_NOTE = "Os limites que valem são sempre os que aparecem na sua conta. O Suporte Essencial e o Suporte Assistido liberam as mesmas funções nos apps, inclusive as novidades exclusivas: o que muda é o atendimento. Os valores são mensais e podem mudar; vale o informado antes da contratação.";

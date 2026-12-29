@@ -55,8 +55,7 @@ test("o App declara cada rota", () => {
 test("páginas dos sistemas anunciam o começo grátis no título e na descrição", () => {
   for (const s of SYSTEMS) {
     const m = meta[s.route];
-    if (s.key === "rasttro") assert.match(m.description, /grátis/);
-    else assert.match(m.title + m.description, /grátis/, s.route);
+    assert.match(m.title + m.description, /grátis/, s.route);
   }
 });
 
@@ -94,14 +93,13 @@ test("a URL do portal só aparece em site.ts; todo link para ele passa pelo Acco
 
 test("gratuito e os dois níveis de suporte: preços decididos, presencial só na região e cobertura por sistema", () => {
   for (const r of PLAN_ROWS) {
-    assert.ok(r.paid.length > 0, r.key);
-    assert.ok(!/R\$|\breais\b|\/mês/i.test(`${r.free ?? ""} ${r.paid}`), `${r.key} parece ter preço`);
+    assert.ok(r.free || r.paid, r.key);
+    assert.ok(!/R\$|\breais\b|\/mês/i.test(`${r.free ?? ""} ${r.paid ?? ""}`), `${r.key} parece ter preço`);
   }
   assert.ok(planRows().length >= 5, "resumo da Home muito curto");
-  for (const k of ["dita", "mostra-ai", "profyla"]) {
+  for (const k of ["dita", "mostra-ai", "profyla", "rasttro"]) {
     assert.ok(freeItems(planRows(k)).length > 0 && paidItems(planRows(k)).length > 0, k);
   }
-  assert.equal(planRows("rasttro").length, 0, "Rasttro não entra nos planos de suporte");
   assert.deepEqual(SUPPORT_LEVELS.map((l) => l.name), ["Suporte Essencial", "Suporte Assistido"]);
   for (const l of SUPPORT_LEVELS) {
     assert.ok(l.items.length > 0, l.key);

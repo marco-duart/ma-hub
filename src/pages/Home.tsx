@@ -60,7 +60,7 @@ const PAINS = [
 const CITIES = ["Goiânia", "Aparecida de Goiânia", "Senador Canedo", "Trindade"];
 
 const FAQ = [
-  { q: "Preciso pagar para começar?", a: "Não. Você cria a sua conta grátis, cadastra o seu negócio e já usa o Dita, o MostraAi e o Profyla, cada um com os seus limites. Só paga se quiser alguém do seu lado, com o Suporte Essencial ou o Suporte Assistido." },
+  { q: "Preciso pagar para começar?", a: "Não. Você cria a sua conta grátis, cadastra o seu negócio e já usa o Dita, o MostraAi, o Profyla e o Rasttro, cada um com os seus limites. Só paga se quiser alguém do seu lado, com o Suporte Essencial ou o Suporte Assistido." },
   { q: "Qual a diferença entre o Suporte Essencial e o Suporte Assistido?", a: "Os dois liberam as mesmas funções em todos os apps e aumentam os limites. O que muda é o atendimento: no Essencial, você tira dúvidas pelo WhatsApp em horário comercial, por ordem de chegada. No Assistido, o atendimento humano é prioritário e a gente ajusta configurações, ajuda em vendas, pedidos e estoque e acompanha o seu dia a dia de perto. O Essencial custa a partir de R$ 29,90/mês e o Assistido, a partir de R$ 59,90/mês." },
   { q: "Uma conta serve para todos os apps?", a: "Serve. Você entra no Dita, no MostraAi, no Profyla e no Rasttro com o mesmo e-mail e a mesma senha, e o que você cadastra uma vez (a sua empresa, a sua equipe, os seus produtos) aparece nos apps que usar." },
   { q: "Uso a minha própria IA no Dita?", a: "No gratuito, sim: o atendente do Dita usa uma IA que você mesmo conecta. Nos planos de suporte, ele passa a usar a IA da M.A. Axis, que resolve mais conversas sozinha." },
