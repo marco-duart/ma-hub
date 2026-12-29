@@ -41,6 +41,7 @@ export const PLAN_ROWS: readonly PlanRow[] = [
   { key: "profyla.max_open_processes", apps: ["profyla"], home: true, free: "1 processo seletivo aberto por vez", paid: "Até 10 processos seletivos abertos" },
   { key: "profyla.talent_pool", apps: ["profyla"], free: null, paid: "Buscar candidatos além dos que se inscreveram" },
   { key: "profyla.export", apps: ["profyla"], free: null, paid: "Exportar as candidaturas" },
+  { key: "profyla.in_depth_disc", apps: ["profyla"], free: null, paid: "DISC aprofundado: pedir o teste ao candidato e receber o relatório completo" },
   { key: "rasttro.max_members", apps: ["rasttro"], home: true, free: "Até 20 integrantes no motoclube", paid: "Integrantes sem limite no motoclube" },
   { key: "rasttro", apps: ["rasttro"], free: "Cargos, prospects, reuniões com ata, eventos, comunicados, check-in e carteirinha digital", paid: null },
   { key: "rasttro.finance", apps: ["rasttro"], free: null, paid: "Financeiro do clube: mensalidades, lembretes automáticos e caixa por categoria" },

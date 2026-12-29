@@ -282,7 +282,7 @@ export function Profyla() {
       <section className="section section--alt" id="planos">
         <div className="container">
           <SectionHead eyebrow="Para quem contrata" title="Comece grátis. Cresça com a gente do seu lado." center>
-            Candidatos usam o Profyla de graça. Quem recruta cria a conta Maaxis, cadastra a empresa e abre o primeiro processo seletivo sem pagar. Para mais vagas ao mesmo tempo, busca de talentos e exportação, vem o Suporte Essencial ou o Assistido.
+            Candidatos usam o Profyla de graça. Quem recruta cria a conta Maaxis, cadastra a empresa e abre o primeiro processo seletivo sem pagar. Para mais vagas ao mesmo tempo, busca de talentos, exportação e o DISC aprofundado, vem o Suporte Essencial ou o Assistido. No DISC aprofundado, a empresa convida o candidato e recebe o relatório de comportamento; não é teste psicológico nem elimina ninguém.
           </SectionHead>
           <PlanCompare system="profyla" />
         </div>
