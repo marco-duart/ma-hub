@@ -13,7 +13,7 @@ Site de entrada da M.A. Axis (https://www.ma-axis.com.br): apresenta o Dita, o M
 ## Como o conteúdo está organizado
 - Cada sistema tem **a sua página, com o texto escrito à mão**: `src/pages/Dita.tsx`, `MostraAi.tsx`, `Rasttro.tsx`, `Profyla.tsx`. Não há template de dados: mudou o sistema, edite a página dele.
 - Dados que se repetem (CNPJ, e-mail, Instagram, links do Google Play e dos sistemas, portal da conta em `SITE.account`): `src/site.ts`.
-- Plano gratuito x Suporte Axis, em linguagem simples: `src/plans.ts` (números provisórios, decisão do dono; o preço do Suporte Axis é "consulte"). Alimenta a Home e as páginas dos sistemas.
+- Plano gratuito x Suporte Axis, em linguagem simples: `src/plans.ts` (números provisórios, decisão do dono; os preços do Suporte Axis, provisórios, são a partir de R$ 29,90 (Essencial) e R$ 59,90 (Assistido) por mês). Alimenta a Home e as páginas dos sistemas.
 - Textos legais da conta (versão 2026-12-10, em vigor): `src/legal/*.md`, páginas `/termos`, `/privacidade`, `/termos-organizacao` e `/excluir-conta`. Texto novo = versão nova no topo do arquivo e linha nova em `legal_documents` no Core (novo aceite).
 - Links para o portal usam `AccountLink` (`data-evento` = `criar_conta` ou `entrar`, lido por `src/analytics.ts`).
 - Título, descrição e imagem de compartilhamento de cada rota: `src/meta.json` (usado pelo componente `Seo` e pelo pré-render).

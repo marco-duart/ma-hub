@@ -128,7 +128,7 @@ export function AccountLink({ intent, className, children }: { intent: AccountIn
   return <a className={className} href={accountHref(intent)} data-evento={intent}>{children}</a>;
 }
 
-/** Três colunas: Gratuito, Suporte Essencial e Suporte Assistido. Sem `system`, mostra o resumo da Home. O valor dos planos de suporte não é informado: "consulte". */
+/** Três colunas: Gratuito, Suporte Essencial e Suporte Assistido. Sem `system`, mostra o resumo da Home. O preço vem de SUPPORT_LEVELS. */
 export function PlanCompare({ system }: { system?: SystemKey }) {
   const rows = planRows(system);
   const name = system ? systemByKey(system).name : null;
@@ -163,7 +163,7 @@ function SupportPlan({ level, system, highlight = false }: { level: SupportLevel
       <p className="plan__lead">{level.lead}</p>
       <ul className="ticks">{level.items.map((t) => (<li key={t}>{t}</li>))}</ul>
       <p className="plan__price"><Clock size={16} aria-hidden="true" /> {level.schedule}</p>
-      <p className="plan__price"><Check size={16} aria-hidden="true" /> Valor: consulte, de acordo com o seu negócio.</p>
+      <p className="plan__price"><Check size={16} aria-hidden="true" /> A partir de {level.price}/mês.</p>
       <div className="btn-row"><a className="btn btn--primary" href={ask} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Quero o {level.name}</a></div>
     </div>
   );

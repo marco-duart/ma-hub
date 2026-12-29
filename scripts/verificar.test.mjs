@@ -92,7 +92,7 @@ test("a URL do portal só aparece em site.ts; todo link para ele passa pelo Acco
   assert.match(read("src", "components", "Layout.tsx"), /intent="entrar"/);
 });
 
-test("gratuito e os dois níveis de suporte: sem preço inventado e com cobertura por sistema", () => {
+test("gratuito e os dois níveis de suporte: preços decididos, presencial só na região e cobertura por sistema", () => {
   for (const r of PLAN_ROWS) {
     assert.ok(r.paid.length > 0, r.key);
     assert.ok(!/R\$|\breais\b|\/mês/i.test(`${r.free ?? ""} ${r.paid}`), `${r.key} parece ter preço`);
@@ -108,6 +108,8 @@ test("gratuito e os dois níveis de suporte: sem preço inventado e com cobertur
     assert.ok(!/R\$|\breais\b|\/mês/i.test([l.lead, l.schedule, ...l.items].join(" ")), `${l.key} parece ter preço`);
   }
   assert.equal(SUPPORT_LEVELS[1].items[0], "Tudo do Suporte Essencial", "o Assistido inclui o Essencial");
+  assert.deepEqual(SUPPORT_LEVELS.map((l) => l.price), ["R$ 29,90", "R$ 59,90"]);
+  assert.match(SUPPORT_LEVELS[1].items.join(" "), /presencial em Goiânia, Trindade, Aparecida de Goiânia e Senador Canedo; nas demais cidades, remoto/);
 });
 
 test("textos legais finais: sem marcadores de rascunho e com os dados do fornecedor", () => {

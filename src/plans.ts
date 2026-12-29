@@ -5,7 +5,9 @@
 // `suporte-axis` no Core e liberam AS MESMAS funções nos apps; o que muda entre eles é o atendimento (SUPPORT_LEVELS, mesmo texto
 // das peças de Instagram em painel-controle-server/materiais/divulgacao/instagram-suporte).
 // Recebimentos (Pix pelo axis-pay, `dita.payments`, `mostra-ai.payments`, `payments.links`) ficam FORA do site até a Fase 5 estar no ar.
-// O preço dos planos de suporte é decisão do dono (§22, item 2): o site mostra "consulte" e leva ao WhatsApp. Não invente valor.
+// Preços (decisão do dono, 23/12/2026, PROVISÓRIOS: podem mudar antes do lançamento): só o mensal é anunciado, em `price`. São os mesmos
+// valores do seed de planos do painel (painel-controle-server/db/seeds/001_catalog.sql). Não invente outro valor (o anual não foi definido).
+// Atendimento presencial (mesma decisão): só nas cidades de ON_SITE_CITIES; nas demais, remoto.
 
 import type { SystemKey } from "./site.ts";
 
@@ -61,7 +63,12 @@ export interface SupportLevel {
   /** O atendimento que o nível inclui. */
   items: readonly string[];
   schedule: string;
+  /** Mensalidade anunciada (provisória). */
+  price: string;
 }
+
+/** Onde há atendimento presencial; nas demais cidades é remoto (WhatsApp ou videochamada). */
+export const ON_SITE_CITIES = "Goiânia, Trindade, Aparecida de Goiânia e Senador Canedo";
 
 export const SUPPORT_LEVELS: readonly SupportLevel[] = [
   {
@@ -78,6 +85,7 @@ export const SUPPORT_LEVELS: readonly SupportLevel[] = [
       "Identificação e acompanhamento de problemas",
     ],
     schedule: "Atendimento em horário comercial, por ordem de chegada.",
+    price: "R$ 29,90",
   },
   {
     key: "assistido",
@@ -92,8 +100,10 @@ export const SUPPORT_LEVELS: readonly SupportLevel[] = [
       "Auxílio em vendas, pedidos e estoque",
       "Recuperação e reprocessamento de operações, quando tecnicamente possível",
       "Ajuda para se adaptar aos recursos disponíveis",
+      `Atendimento presencial em ${ON_SITE_CITIES}; nas demais cidades, remoto (WhatsApp ou videochamada)`,
     ],
     schedule: "Prioridade no atendimento em horário comercial.",
+    price: "R$ 59,90",
   },
 ];
 
@@ -104,7 +114,7 @@ export const supportLevel = (key: SupportLevelKey): SupportLevel => {
 };
 
 /** Implantação: vale para os dois níveis e é combinada na contratação. */
-export const SETUP_NOTE = "Nos dois níveis, a implantação (visita, configuração, cadastro dos produtos e treinamento da equipe) é combinada com você na contratação.";
+export const SETUP_NOTE = `Nos dois níveis, a implantação (configuração, cadastro dos produtos e treinamento da equipe) é combinada com você na contratação: com visita em ${ON_SITE_CITIES}; nas demais cidades, a distância.`;
 
 /** Aviso mostrado junto dos planos. */
-export const PLANS_NOTE = "Os limites que valem são sempre os que aparecem na sua conta. O Suporte Essencial e o Suporte Assistido liberam as mesmas funções nos apps: o que muda é o atendimento. O valor depende do tamanho do seu negócio, é só consultar.";
+export const PLANS_NOTE = "Os limites que valem são sempre os que aparecem na sua conta. O Suporte Essencial e o Suporte Assistido liberam as mesmas funções nos apps: o que muda é o atendimento. Os valores são mensais e podem mudar; vale o informado antes da contratação.";

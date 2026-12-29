@@ -61,14 +61,14 @@ const CITIES = ["Goiânia", "Aparecida de Goiânia", "Senador Canedo", "Trindade
 
 const FAQ = [
   { q: "Preciso pagar para começar?", a: "Não. Você cria a sua conta grátis, cadastra o seu negócio e já usa o Dita, o MostraAi e o Profyla, cada um com os seus limites. Só paga se quiser alguém do seu lado, com o Suporte Essencial ou o Suporte Assistido." },
-  { q: "Qual a diferença entre o Suporte Essencial e o Suporte Assistido?", a: "Os dois liberam as mesmas funções em todos os apps e aumentam os limites. O que muda é o atendimento: no Essencial, você tira dúvidas pelo WhatsApp em horário comercial, por ordem de chegada. No Assistido, o atendimento humano é prioritário e a gente ajusta configurações, ajuda em vendas, pedidos e estoque e acompanha o seu dia a dia de perto. O valor depende do seu negócio: é só consultar." },
+  { q: "Qual a diferença entre o Suporte Essencial e o Suporte Assistido?", a: "Os dois liberam as mesmas funções em todos os apps e aumentam os limites. O que muda é o atendimento: no Essencial, você tira dúvidas pelo WhatsApp em horário comercial, por ordem de chegada. No Assistido, o atendimento humano é prioritário e a gente ajusta configurações, ajuda em vendas, pedidos e estoque e acompanha o seu dia a dia de perto. O Essencial custa a partir de R$ 29,90/mês e o Assistido, a partir de R$ 59,90/mês." },
   { q: "Uma conta serve para todos os apps?", a: "Serve. Você entra no Dita, no MostraAi, no Profyla e no Rasttro com o mesmo e-mail e a mesma senha, e o que você cadastra uma vez (a sua empresa, a sua equipe, os seus produtos) aparece nos apps que usar." },
   { q: "Uso a minha própria IA no Dita?", a: "No gratuito, sim: o atendente do Dita usa uma IA que você mesmo conecta. Nos planos de suporte, ele passa a usar a IA da M.A. Axis, que resolve mais conversas sozinha." },
   { q: "Preciso entender de tecnologia para contratar?", a: "Não. Você me conta o que quer melhorar no negócio, e eu cuido da parte técnica: escolha da solução, configuração, cadastro e treinamento." },
-  { q: "Quanto custa?", a: "Começar é grátis, com limites. O Suporte Essencial e o Suporte Assistido têm valor combinado de acordo com o seu negócio. Personalizações e soluções sob medida recebem um orçamento antes, sem compromisso." },
+  { q: "Quanto custa?", a: "Começar é grátis, com limites. O Suporte Essencial custa a partir de R$ 29,90/mês e o Suporte Assistido, a partir de R$ 59,90/mês. Personalizações e soluções sob medida recebem um orçamento antes, sem compromisso." },
   { q: "Vocês emitem nota fiscal pelos apps?", a: "Está chegando. O Maaxis Fiscal vai emitir NFC-e, NF-e e NFS-e direto do Dita e do MostraAi. Se isso é importante para você, fale com a gente: estamos escolhendo os primeiros negócios para começar." },
   { q: "O que está incluído no acompanhamento?", a: "Na contratação combinamos o que entra: configuração inicial, cadastro dos produtos, treinamento e suporte pelo WhatsApp. Ajustes maiores e desenvolvimento sob medida são orçados à parte, sem surpresa." },
-  { q: "Vocês atendem a minha cidade?", a: "Atendo presencialmente em Goiânia, Aparecida de Goiânia, Senador Canedo e Trindade. Os sistemas funcionam pela internet, no celular e no computador." },
+  { q: "Vocês atendem a minha cidade?", a: "Atendo presencialmente em Goiânia, Aparecida de Goiânia, Senador Canedo e Trindade. Nas demais cidades o atendimento é remoto, por WhatsApp ou videochamada. Os sistemas funcionam pela internet, no celular e no computador." },
   { q: "Meu comércio é pequeno. Vale a pena?", a: "Vale. As soluções foram feitas para o pequeno negócio: começam simples, com o que você mais precisa, e crescem junto com você." },
   { q: "Preciso trocar meu número de WhatsApp?", a: "Não. O Dita conecta como o WhatsApp Web e o seu celular continua funcionando normalmente." },
 ];
@@ -310,7 +310,7 @@ export function Home() {
               <span className="eyebrow">Atendimento perto de você</span>
               <h2 style={{ fontSize: "clamp(30px,4vw,48px)" }}>Goiânia e região, com visita ao seu comércio</h2>
               <p style={{ color: "var(--muted)", fontSize: 18 }}>
-                Grandes empresas de software atendem de longe. A Maaxis vai até você: observa como o seu negócio funciona, implanta a solução no lugar certo e continua por perto, pelo WhatsApp.
+                Grandes empresas de software atendem de longe. A Maaxis vai até você: observa como o seu negócio funciona, implanta a solução no lugar certo e continua por perto, pelo WhatsApp. Fora dessas cidades, o atendimento é remoto, por WhatsApp ou videochamada.
               </p>
               <div className="btn-row">
                 <a className="btn btn--primary" href={whatsappUrl("Olá! Quero agendar uma visita da Maaxis no meu comércio.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> Agendar uma visita</a>

@@ -306,7 +306,7 @@ export function MostraAi() {
           <SectionHead eyebrow="Perguntas frequentes" title="O que mais perguntam sobre o MostraAi" center />
           <Faq items={[
             { q: "O cliente precisa baixar um app?", a: "Não. O QR Code da loja abre o cardápio direto no navegador do celular. O app MostraAi Cliente é opcional e traz o mapa de lojas, os favoritos e os agendamentos." },
-            { q: "Quanto custa?", a: "Dá para começar de graça, com a sua conta Maaxis: sem taxas e sem complicação. O Suporte Essencial e o Suporte Assistido liberam mesas sem limite, comanda digital e limites maiores de produtos, categorias e locais, com a ajuda da M.A. Axis. O valor depende do seu negócio: é só consultar." },
+            { q: "Quanto custa?", a: "Dá para começar de graça, com a sua conta Maaxis: sem taxas e sem complicação. O Suporte Essencial e o Suporte Assistido liberam mesas sem limite, comanda digital e limites maiores de produtos, categorias e locais, com a ajuda da M.A. Axis. O Essencial custa a partir de R$ 29,90/mês e o Assistido, a partir de R$ 59,90/mês." },
             { q: "Preciso criar uma conta nova?", a: "Você cria uma conta Maaxis grátis, que serve para o MostraAi e para os outros apps. Se já tem conta, é só entrar. O que você cadastra aqui, como a sua loja, já aparece nos outros apps." },
             { q: "Como o pedido chega até mim?", a: "O cliente monta o pedido no cardápio e envia direto para o WhatsApp da loja." },
             { q: "Posso ter vários endereços ou vender em feiras?", a: "Pode. Cadastre cada local (loja fixa, feira de sábado, ponto de entrega) e deixe ativo o que vale hoje." },
