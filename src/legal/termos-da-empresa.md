@@ -1,4 +1,4 @@
-**Versão:** 2026-12-10 · **Em vigor desde:** 10 de dezembro de 2026
+**Versão:** 2026-12-28 · **Em vigor desde:** 28 de dezembro de 2026
 
 ## 1. A que se aplicam
 
