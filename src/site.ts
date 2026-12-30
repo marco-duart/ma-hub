@@ -62,6 +62,7 @@ export const APPS: readonly AppInfo[] = [
   { id: "mostra-ai-parceiro", name: "MostraAi Parceiro", system: "mostra-ai", audience: "Garçons e cozinha", icon: "/img/icons/mostra-ai-parceiro.webp", play: play("com.mostraai_partner.app") },
   { id: "rasttro", name: "Rasttro", system: "rasttro", audience: "Integrantes do motoclube", icon: "/img/icons/rasttro.webp", play: play("com.rasttro.app") },
   { id: "profyla", name: "Profyla", system: "profyla", audience: "Candidatos a vagas", icon: "/img/icons/profyla.webp", play: play("com.profyla.app") },
+  { id: "profyla-empresas", name: "Profyla Empresas", system: "profyla", audience: "Empresas: vagas e candidatos", icon: "/img/icons/profyla.webp", play: play("com.profyla_enterprise.app") },
 ];
 
 export const appById = (id: string): AppInfo => {

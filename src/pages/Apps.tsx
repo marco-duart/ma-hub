@@ -13,6 +13,7 @@ const SHOTS: Record<string, [string, string, string]> = {
   "mostra-ai-parceiro": ["/img/mostra-ai/m-p-mesas.webp", "/img/mostra-ai/m-p-fila.webp", "/img/mostra-ai/m-p-comanda.webp"],
   rasttro: ["/img/rasttro/m-inicio.webp", "/img/rasttro/m-carteirinha.webp", "/img/rasttro/m-comboio.webp"],
   profyla: ["/img/profyla/m-vagas.webp", "/img/profyla/m-candidaturas.webp", "/img/profyla/m-disc.webp"],
+  "profyla-empresas": ["/img/profyla/m-e-vagas.webp", "/img/profyla/m-e-candidato.webp", "/img/profyla/m-e-insights.webp"],
 };
 
 const DESC: Record<string, string> = {
@@ -22,6 +23,7 @@ const DESC: Record<string, string> = {
   "mostra-ai-parceiro": "Para garçons e cozinha: mesas, fila de chamados, comanda e fechamento de conta.",
   rasttro: "O seu motoclube no celular: agenda, comboio, carteirinha digital, mensalidades e comunicados.",
   profyla: "Monte o perfil importando o currículo, encontre vagas, acompanhe candidaturas e faça os testes de perfil.",
+  "profyla-empresas": "Para quem contrata: publique vagas, compartilhe o link, veja a aderência de cada candidato e avance ou reprove pelo celular.",
 };
 
 export function Apps() {
@@ -31,7 +33,7 @@ export function Apps() {
       <section className="hero">
         <div className="container">
           <span className="eyebrow">Apps no Google Play</span>
-          <h1 style={{ marginTop: 22 }}>Seis apps. <span className="grad-text">Escolha o seu.</span></h1>
+          <h1 style={{ marginTop: 22 }}>Sete apps. <span className="grad-text">Escolha o seu.</span></h1>
           <p className="hero__sub">Todos são para Android e usam o mesmo login do painel web do sistema. Instale o app do seu papel.</p>
         </div>
       </section>

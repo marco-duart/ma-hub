@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Brain, FileUp, Kanban, ShieldCheck, UserRoundSearch, Users } from "lucide-react";
+import { ArrowRight, BarChart3, Brain, BriefcaseBusiness, FileUp, Kanban, ShieldCheck, UserRoundSearch, Users } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/Reveal";
 import { Browser, Phone, PhoneStrip } from "@/components/Media";
@@ -31,6 +31,15 @@ const APP: Shot[] = [
   { src: m("privacidade"), alt: "Profyla: privacidade e e-mails, com exportar e excluir a conta", title: "Privacidade", caption: "Direitos da LGPD no app." },
 ];
 
+const COMPANY_APP: Shot[] = [
+  { src: m("e-vagas"), alt: "Profyla Empresas: vagas abertas com candidaturas e prazo", title: "Vagas", caption: "Candidaturas e prazo de cada uma." },
+  { src: m("e-nova-vaga"), alt: "Profyla Empresas: primeiro passo para criar uma vaga, com sugestões de cargo", title: "Nova vaga", caption: "Quatro passos, com sugestões." },
+  { src: m("e-vaga"), alt: "Profyla Empresas: uma vaga com botão de compartilhar e a lista de candidatos", title: "Vaga e candidatos", caption: "Compartilhe, pause ou edite." },
+  { src: m("e-candidato"), alt: "Profyla Empresas: candidato com aderência à vaga e botões de contato", title: "Candidato", caption: "Aderência, contato e decisão." },
+  { src: m("e-insights"), alt: "Profyla Empresas: números de candidaturas, contratações e tempo até contratar", title: "Insights", caption: "O que pede atenção agora." },
+  { src: m("e-avisos"), alt: "Profyla Empresas: lista de avisos sobre candidaturas", title: "Avisos", caption: "O que mudou nas suas vagas." },
+];
+
 const WEB: (Shot & { url: string })[] = [
   { src: w("painel"), url: "profyla.app.br/staff", alt: "Profyla: painel da equipe com funil de candidatos e entrevistas", title: "Painel da equipe", caption: "Funil, entrevistas e alertas." },
   { src: w("candidatos"), url: "profyla.app.br/staff", alt: "Profyla: candidatos com tags e habilidades", title: "Candidatos", caption: "Busque e filtre por tag." },
@@ -58,7 +67,7 @@ export function Profyla() {
             <div className="hero__badge"><img src={SYS.icon} alt="" width={44} height={44} /> Profyla <span>Contrate</span></div>
             <h1>Conectando talentos a <span className="grad-text">oportunidades</span></h1>
             <p className="hero__sub">
-              Recrutamento e seleção com perfis completos: currículo, testes DISC e Eneagrama e todas as etapas do processo em um só lugar. Site para recrutadores e candidatos, app para o candidato.
+              Recrutamento e seleção com perfis completos: currículo, testes DISC e Eneagrama e todas as etapas do processo em um só lugar. No site ou no celular, com um app para quem contrata e outro para o candidato.
             </p>
             <div className="btn-row">
               <AccountLink intent="criar_conta" className="btn btn--primary">Criar conta grátis <ArrowRight size={18} /></AccountLink>
@@ -80,7 +89,7 @@ export function Profyla() {
       <section className="section section--alt">
         <div className="container">
           <SectionHead eyebrow="Dois lados" title="Quem contrata e quem procura emprego, no mesmo sistema" center>
-            A empresa conduz o processo no site. O candidato monta o perfil e acompanha tudo, no site ou no app.
+            A empresa conduz o processo no site e cuida das vagas pelo app Profyla Empresas. O candidato monta o perfil e acompanha tudo, no site ou no app Profyla.
           </SectionHead>
           <div style={{ display: "flex", justifyContent: "center" }}>
             <Tabs
@@ -140,8 +149,33 @@ export function Profyla() {
         </div>
       </section>
 
+      {/* ---------- app da empresa ---------- */}
+      <section className="section" id="app-empresas">
+        <div className="container">
+          <Reveal className="frow">
+            <div className="frow__text">
+              <span className="eyebrow"><BriefcaseBusiness size={15} /> Novo app: Profyla Empresas</span>
+              <h3>Contrate pelo celular</h3>
+              <p>Publique vagas e acompanhe candidatos de onde estiver, com a mesma conta e os mesmos dados do site.</p>
+              <ul className="ticks">
+                <li><strong>Vaga em quatro passos:</strong> o app sugere o cargo, a descrição e os requisitos, e você ajusta o que quiser.</li>
+                <li><strong>Link para divulgar:</strong> compartilhe a vaga no WhatsApp ou onde preferir.</li>
+                <li><strong>Candidatos por etapa:</strong> aderência à vaga, resumo, experiência e contato por WhatsApp, ligação ou e-mail.</li>
+                <li><strong>Decida na hora:</strong> avance, mova de etapa ou reprove. O candidato é avisado por e-mail.</li>
+                <li><strong>Insights:</strong> candidaturas, contratações, tempo até contratar e as vagas que pedem atenção.</li>
+              </ul>
+              <div className="btn-row"><StoreButton app="profyla-empresas" /></div>
+            </div>
+            <div className="frow__media">
+              <Phone {...COMPANY_APP[0]!} group={COMPANY_APP} index={0} />
+              <Phone {...COMPANY_APP[3]!} group={COMPANY_APP} index={3} />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ---------- módulos ---------- */}
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
           <SectionHead eyebrow="O que o Profyla faz" title="Menos burocracia, mais gente certa na vaga" />
           <div className="grid-3">
@@ -164,7 +198,7 @@ export function Profyla() {
       </section>
 
       {/* ---------- importar currículo ---------- */}
-      <section className="section section--alt">
+      <section className="section">
         <div className="container">
           <Reveal className="frow">
             <div className="frow__text">
@@ -187,7 +221,7 @@ export function Profyla() {
       </section>
 
       {/* ---------- pipeline ---------- */}
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
           <SectionHead eyebrow="Processo seletivo" title="Cada vaga com as suas etapas" center>
             Ao criar um processo, o Profyla já monta as etapas. Você acrescenta formulário de triagem e prova técnica, e acompanha cada candidato no kanban.
@@ -206,7 +240,7 @@ export function Profyla() {
       </section>
 
       {/* ---------- DISC e Eneagrama ---------- */}
-      <section className="section section--alt">
+      <section className="section">
         <div className="container">
           <Reveal className="frow frow--rev">
             <div className="frow__text">
@@ -229,7 +263,7 @@ export function Profyla() {
       </section>
 
       {/* ---------- candidatos no site ---------- */}
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
           <SectionHead eyebrow="Candidatos" title="Perfis completos, fáceis de comparar" />
           <div className="grid-2">
@@ -240,7 +274,7 @@ export function Profyla() {
       </section>
 
       {/* ---------- privacidade ---------- */}
-      <section className="section section--alt">
+      <section className="section">
         <div className="container">
           <div className="grid-2" style={{ alignItems: "center" }}>
             <div className="frow__text">
@@ -253,7 +287,7 @@ export function Profyla() {
                 <li><strong>Exporte uma cópia dos seus dados</strong> e <strong>exclua a conta</strong> no app e no site.</li>
                 <li>Você escolhe <strong>quais e-mails recebe</strong>: vagas novas, aniversário e resumo semanal.</li>
                 <li>O aceite dos termos e da política tem <strong>data e versão</strong>, e quando um documento muda o app pede novo aceite.</li>
-                <li>O app <strong>não tem anúncios</strong>, não usa ferramentas de análise de terceiros e não envia notificações push.</li>
+                <li>O app do candidato <strong>não tem anúncios</strong>, não usa ferramentas de análise de terceiros e não envia notificações push.</li>
                 <li>A localização só é usada se você tocar em “Usar minha localização”, e o Profyla recebe apenas o nome da cidade.</li>
               </ul>
               <div className="btn-row" style={{ marginTop: 22 }}>
@@ -266,11 +300,13 @@ export function Profyla() {
       </section>
 
       {/* ---------- galeria ---------- */}
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
-          <SectionHead eyebrow="Galeria" title="O app do candidato e o site da equipe" />
-          <h3 style={{ fontSize: 24, marginBottom: 6 }}>No celular</h3>
+          <SectionHead eyebrow="Galeria" title="Os dois apps e o site da equipe" />
+          <h3 style={{ fontSize: 24, marginBottom: 6 }}>App do candidato</h3>
           <PhoneStrip shots={APP} label="Telas do app do Profyla" />
+          <h3 style={{ fontSize: 24, margin: "32px 0 6px" }}>App da empresa</h3>
+          <PhoneStrip shots={COMPANY_APP} label="Telas do app Profyla Empresas" />
           <h3 style={{ fontSize: 24, margin: "32px 0 28px" }}>No computador</h3>
           <div className="grid-3">
             {WEB.map((s, i) => (<Reveal key={s.src} delay={(i % 3) * 70}><Browser {...s} group={WEB} index={i} /></Reveal>))}
@@ -279,7 +315,7 @@ export function Profyla() {
       </section>
 
       {/* ---------- grátis e planos de suporte ---------- */}
-      <section className="section section--alt" id="planos">
+      <section className="section" id="planos">
         <div className="container">
           <SectionHead eyebrow="Para quem contrata" title="Comece grátis. Cresça com a gente do seu lado." center>
             Candidatos usam o Profyla de graça. Quem recruta cria a conta Maaxis, cadastra a empresa e abre o primeiro processo seletivo sem pagar. Para mais vagas ao mesmo tempo, busca de talentos, exportação e o DISC aprofundado, vem o Suporte Essencial ou o Assistido. No DISC aprofundado, a empresa convida o candidato e recebe o relatório de comportamento; não é teste psicológico nem elimina ninguém.
@@ -289,13 +325,13 @@ export function Profyla() {
       </section>
 
       {/* ---------- perguntas ---------- */}
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
           <SectionHead eyebrow="Perguntas frequentes" title="O que mais perguntam sobre o Profyla" center />
           <Faq items={[
             { q: "O candidato precisa pagar?", a: "O candidato cria a conta, monta o perfil e se candidata às vagas sem custo." },
             { q: "Como uma empresa começa a usar?", a: "Crie a sua conta Maaxis grátis, cadastre a empresa, ative o Profyla e abra a primeira vaga. Se quiser ajuda para implantar e conduzir os processos, fale com a gente." },
-            { q: "O app é só para candidatos?", a: "Sim. O app Android é do candidato. A equipe de recrutamento usa o site, que funciona no navegador do computador." },
+            { q: "Qual app eu devo baixar?", a: "São dois apps Android. O Profyla é do candidato; o Profyla Empresas é de quem contrata, para publicar vagas, ver candidatos e decidir pelo celular. Provas, formulários, entrevistas, equipe e comparação de candidatos ficam no site, melhor no computador." },
             { q: "Os testes DISC e Eneagrama decidem quem passa?", a: "Não. Eles descrevem tendências de comportamento, não são testes psicológicos validados, não são diagnóstico e não eliminam ninguém. As decisões do processo são tomadas por pessoas." },
             { q: "O que acontece com o currículo que eu importo?", a: "O arquivo é lido no servidor do Profyla, sem enviar a terceiros, e nada é salvo antes de você revisar e confirmar. Você pode excluir a conta e os dados quando quiser." },
             { q: "Existe uma página pública de vagas?", a: "Sim. As vagas abertas aparecem em profyla.app.br/vagas, sem precisar entrar. Para se candidatar, é preciso entrar ou criar uma conta gratuita." },

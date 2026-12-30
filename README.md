@@ -18,7 +18,7 @@ Site de entrada da M.A. Axis (https://www.ma-axis.com.br): apresenta o Dita, o M
 - Links para o portal usam `AccountLink` (`data-evento` = `criar_conta` ou `entrar`, lido por `src/analytics.ts`).
 - Título, descrição e imagem de compartilhamento de cada rota: `src/meta.json` (usado pelo componente `Seo` e pelo pré-render).
 - Estilos em `src/styles/*.css` (CSS puro com variáveis; cada sistema define a sua cor em `[data-theme="..."]`).
-- Imagens em `public/img/<sistema>/`: `m-*.webp` (celular) e `w-*.webp` (computador).
+- Imagens em `public/img/<sistema>/`: `m-*.webp` (celular) e `w-*.webp` (computador). As do app Profyla Empresas são `profyla/m-e-*.webp` e vêm de `../painel-controle-server/materiais/lojas/profyla-empresas/telas-site`.
 
 ## Vercel
 `vercel.json` usa `cleanUrls`. O build gera `dist/<rota>/index.html` para cada página (com título e metadados próprios, para o Google e para a pré-visualização no WhatsApp/Instagram) e `dist/404.html` para endereços inexistentes. Não há rewrite genérico: uma rota nova precisa entrar em `src/meta.json`, em `scripts/routes.mjs` (lista `ROUTES`, usada pelo pré-render e pelo teste), em `src/App.tsx` e em `public/sitemap.xml`.

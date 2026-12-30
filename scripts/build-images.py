@@ -11,6 +11,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 ROOT = Path(__file__).resolve().parents[2]            # .../production project
 OUT = Path(__file__).resolve().parents[1] / "public" / "img"
 PRINTS = ROOT / "manuais" / "prints"
+# Capturas do Profyla Empresas: geradas junto com o material da loja (_gerador/capturar.mjs, altura 853)
+COMPANY_APP_SHOTS = ROOT / "painel-controle-server" / "materiais" / "lojas" / "profyla-empresas" / "telas-site"
+COMPANY_APP_SCREENS = ("vagas", "nova-vaga", "vaga", "candidato", "insights", "avisos")
 
 
 def save(im: Image.Image, dest: Path, q: int = 78) -> None:
@@ -172,6 +175,12 @@ def og_home() -> None:
     print(f"  img/og/home.jpg  1200x630  {dest.stat().st_size // 1024} KB")
 
 
+def company_app_shots() -> None:
+    print("== profyla empresas (celular)")
+    for name in COMPANY_APP_SCREENS:
+        shot(COMPANY_APP_SHOTS / f"{name}.png", OUT / "profyla" / f"m-e-{name}.webp", 640)
+
+
 def main() -> None:
     for system, items in MOBILE.items():
         print(f"== {system} (celular)")
@@ -181,6 +190,8 @@ def main() -> None:
         print(f"== {system} (computador)")
         for name, (folder, file) in items.items():
             shot(PRINTS / folder / f"{file}.png", OUT / system / f"w-{name}.webp", 1600, 80)
+
+    company_app_shots()
 
     print("== ícones dos apps")
     for key, repo in ICONS.items():

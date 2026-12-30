@@ -347,7 +347,7 @@ export function Home() {
         <div className="container">
           <div className="facts">
             <Reveal className="fact"><b>4</b><span>sistemas completos, cada um com painel na web e app</span></Reveal>
-            <Reveal className="fact" delay={80}><b>6</b><span>apps Android no Google Play</span></Reveal>
+            <Reveal className="fact" delay={80}><b>{APPS.length}</b><span>apps Android no Google Play</span></Reveal>
             <Reveal className="fact" delay={160}><b>PT-BR</b><span>do cadastro ao suporte, tudo em português</span></Reveal>
             <Reveal className="fact" delay={240}><b>LGPD</b><span>política de privacidade pública em cada sistema</span></Reveal>
           </div>
